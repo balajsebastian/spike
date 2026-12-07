@@ -1,5 +1,6 @@
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { FONTS } from "@/shared/fonts";
+import { LINE_BOX, trendColumnOffsets } from "../helpers/readingMetrics";
 
 interface Props {
   /** Formatted value, or "--" when there is no fresh reading. */
@@ -23,45 +24,53 @@ const TREND_ARROW_RATIO = 0.42;
 const DELTA_RATIO = 0.24;
 // Large display figures sit a little tighter.
 const READING_TRACKING = -0.03;
-// Tight line box around the arrow, so the delta sits right under it.
-const ARROW_LINE_HEIGHT = 1.1;
-
-function DeltaText({ delta, color, fontSize, hidden }: { delta: string; color: string; fontSize: number; hidden?: boolean }) {
-  return (
-    <Text
-      style={[styles.delta, { color, fontSize, opacity: hidden ? 0 : 1 }]}
-      numberOfLines={1}
-      allowFontScaling={false}
-      accessibilityElementsHidden={hidden}
-      importantForAccessibility={hidden ? "no-hide-descendants" : "auto"}
-    >
-      {delta}
-    </Text>
-  );
-}
 
 /** The big number + trend arrow, and "x min ago" / stale status under it (unless it's placed on its own). */
 export function GlucoseDisplay({ value, trendArrow, delta, color, fontSize, opacity, status, statusColor }: Props) {
   const arrowSize = fontSize * TREND_ARROW_RATIO;
   const deltaSize = fontSize * DELTA_RATIO;
+  // Every Text keeps its natural line box, so the offsets from the font's metrics land exactly.
+  const { arrowTop, deltaTop } = trendColumnOffsets(fontSize, arrowSize, delta ? deltaSize : null);
 
   return (
     <>
       <Animated.View style={[styles.readingRow, { opacity }]}>
-        <Text style={[styles.reading, { color, fontSize, letterSpacing: fontSize * READING_TRACKING }]} numberOfLines={1} allowFontScaling={false}>
+        <Text
+          style={[
+            styles.reading,
+            { color, fontSize, lineHeight: fontSize * LINE_BOX, letterSpacing: fontSize * READING_TRACKING },
+          ]}
+          numberOfLines={1}
+          allowFontScaling={false}
+        >
           {value}
         </Text>
         {trendArrow && (
+          // The arrow's top meets the digits' top and the delta sits on their baseline (centred without a delta).
           <View style={styles.trendColumn}>
-            {/* An invisible copy above balances the delta below, so the arrow stays centred on the number. */}
-            {delta && <DeltaText delta={delta} color={color} fontSize={deltaSize} hidden />}
             <Text
-              style={[styles.trend, { color, fontSize: arrowSize, lineHeight: arrowSize * ARROW_LINE_HEIGHT }]}
+              style={[styles.trend, { color, fontSize: arrowSize, lineHeight: arrowSize * LINE_BOX, marginTop: arrowTop }]}
               allowFontScaling={false}
             >
               {trendArrow}
             </Text>
-            {delta && <DeltaText delta={delta} color={color} fontSize={deltaSize} />}
+            {delta && deltaTop !== null && (
+              <Text
+                style={[
+                  styles.delta,
+                  {
+                    color,
+                    fontSize: deltaSize,
+                    lineHeight: deltaSize * LINE_BOX,
+                    marginTop: deltaTop - arrowTop - arrowSize * LINE_BOX,
+                  },
+                ]}
+                numberOfLines={1}
+                allowFontScaling={false}
+              >
+                {delta}
+              </Text>
+            )}
           </View>
         )}
       </Animated.View>
@@ -84,17 +93,22 @@ const styles = StyleSheet.create({
   // and ignores the system text size (Larger Text would push it past the screen edge).
   reading: {
     fontFamily: FONTS.semibold,
+    // Android adds font padding above and below by default; the offsets assume none.
+    includeFontPadding: false,
     fontVariant: ["tabular-nums"],
   },
   trendColumn: {
+    alignSelf: "flex-start",
     marginLeft: 4,
     alignItems: "center",
   },
   trend: {
     fontFamily: FONTS.medium,
+    includeFontPadding: false,
   },
   delta: {
     fontFamily: FONTS.monoMedium,
+    includeFontPadding: false,
   },
   status: {
     fontFamily: FONTS.mono,
