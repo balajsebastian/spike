@@ -170,18 +170,13 @@
     "openSettings": "Einstellungen öffnen",
     "gotIt": "Verstanden",
     "items": {
-      "brightness": {
-        "title": "Dunklerer Nachtmodus",
-        "body": "Der Nachtmodus senkt nachts die Bildschirmhelligkeit und macht ihn bei einem Alarm wieder hell."
+      "monitorLayout": {
+        "title": "Gestalte deinen Monitor",
+        "body": "Verschiebe Wert, Status, Uhr und Verlauf und ändere ihre Größe. Öffne Einstellungen, dann Monitor-Layout. Stummschalten bleibt immer unten."
       },
-      "volume": {
-        "title": "Lautere Alarme",
-        "body_android": "Spike dreht die Lautstärke während eines Alarms ganz auf und stellt sie danach zurück.",
-        "body_ios": "Wenn die Lautstärke zu leise ist, um dich zu wecken, sagt es dir der Monitor."
-      },
-      "coloredValues": {
-        "title": "Farbige Werte",
-        "body": "Aktiviere Farbige Werte in den Einstellungen, um Wert und Verlauf grün zu sehen, solange du im Zielbereich bist."
+      "newLook": {
+        "title": "Ein ruhigeres Aussehen",
+        "body": "Neue Farben und Schrift, nachts leichter zu lesen."
       }
     }
   },

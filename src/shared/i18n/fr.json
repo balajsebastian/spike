@@ -170,18 +170,13 @@
     "openSettings": "Ouvrir les réglages",
     "gotIt": "Compris",
     "items": {
-      "brightness": {
-        "title": "Mode nuit plus sombre",
-        "body": "Le mode nuit baisse la luminosité de l'écran la nuit et la remonte quand une alarme sonne."
+      "monitorLayout": {
+        "title": "Organisez votre suivi",
+        "body": "Déplacez et redimensionnez le chiffre, l’état, l’heure et la tendance. Ouvrez Réglages, puis Disposition du suivi. Pause reste toujours en bas."
       },
-      "volume": {
-        "title": "Alarmes plus fortes",
-        "body_android": "Spike monte le volume au maximum pendant une alarme, puis le remet comme avant.",
-        "body_ios": "Si le volume est trop bas pour qu'une alarme vous réveille, l'écran vous le signale."
-      },
-      "coloredValues": {
-        "title": "Valeurs en couleur",
-        "body": "Activez Valeurs en couleur dans les Réglages pour voir la valeur et la courbe en vert tant que vous êtes dans la cible."
+      "newLook": {
+        "title": "Un style plus apaisé",
+        "body": "Nouvelles couleurs et nouvelle police, plus lisibles la nuit."
       }
     }
   },

@@ -170,18 +170,13 @@
     "openSettings": "Apri impostazioni",
     "gotIt": "Ho capito",
     "items": {
-      "brightness": {
-        "title": "Modalità notte più scura",
-        "body": "La modalità notte abbassa la luminosità dello schermo durante la notte e la rialza quando suona un allarme."
+      "monitorLayout": {
+        "title": "Organizza il tuo monitor",
+        "body": "Sposta e ridimensiona il valore, lo stato, l’orologio e l’andamento. Apri Impostazioni, poi Layout del monitor. Posponi resta sempre in basso."
       },
-      "volume": {
-        "title": "Allarmi più forti",
-        "body_android": "Spike alza il volume al massimo mentre suona un allarme, poi lo rimette com'era.",
-        "body_ios": "Se il volume è troppo basso perché un allarme ti svegli, il monitor te lo dice."
-      },
-      "coloredValues": {
-        "title": "Valori colorati",
-        "body": "Attiva Valori colorati nelle Impostazioni per vedere il valore e la linea di tendenza in verde finché sei nell'intervallo."
+      "newLook": {
+        "title": "Un aspetto più calmo",
+        "body": "Nuovi colori e caratteri, più facili da leggere di notte."
       }
     }
   },
