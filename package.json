@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/geist": "^0.4.2",
     "@expo-google-fonts/geist-mono": "^0.4.3",
+    "@types/jest": "30.0.0",
     "expo": "~58.0.26",
     "expo-asset": "~58.0.18",
     "expo-audio": "~58.0.12",
@@ -25,6 +26,8 @@
     "expo-store-review": "~58.0.3",
     "expo-updates": "~58.0.22",
     "i18next": "^27.1.1",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
     "lucide-react-native": "^1.64.0",
     "react": "19.3.0",
     "react-i18next": "^18.0.1",
@@ -36,6 +39,7 @@
     "react-native-webview": "14.0.1"
   },
   "devDependencies": {
+    "@react-native/jest-preset": "^0.88.2",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
@@ -46,11 +50,15 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test": "jest"
   },
   "private": true,
   "packageManager": "yarn@4.9.2+sha512.1fc009bc09d13cfd0e19efa44cbfc2b9cf6ca61482725eb35bbc5e257e093ebf4130db6dfe15d604ff4b79efd8e1e8e99b25fa7d0a6197c9f9826358d4d65c3c",
   "allowScripts": {
     "unrs-resolver@1.12.2": true
+  },
+  "jest": {
+    "preset": "jest-expo"
   }
 }
