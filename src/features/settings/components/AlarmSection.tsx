@@ -1,10 +1,9 @@
-import { Switch } from "react-native";
 import { useTranslation } from "react-i18next";
 import { BellOff, Timer } from "lucide-react-native";
-import { COLORS } from "@/shared/colors";
 import type { Settings, ThemeColors } from "../types";
 import type { StepDirection } from "../helpers/steppers";
 import { Section } from "./Section";
+import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Stepper } from "./Stepper";
 
@@ -24,11 +23,11 @@ export function AlarmSection({ settings, theme, snoozeWarningAbove, onChange, on
     <Section
       title={t("settings.sections.alarm")}
       footer={snoozeWarningAbove !== null && t("settings.snoozeWarning", { count: snoozeWarningAbove })}
-      footerColor={COLORS.warning}
+      footerColor={theme.high}
       theme={theme}
     >
       <Row label={t("settings.snooze")} icon={BellOff} info={t("settings.info.snooze")} theme={theme}>
-        <Switch value={settings.snoozeEnabled} onValueChange={(snoozeEnabled) => onChange({ snoozeEnabled })} />
+        <Toggle theme={theme} value={settings.snoozeEnabled} onValueChange={(snoozeEnabled) => onChange({ snoozeEnabled })} />
       </Row>
       {settings.snoozeEnabled && (
         <Row

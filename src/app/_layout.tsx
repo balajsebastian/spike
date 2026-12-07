@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from "@/features/auth/AuthContext";
 import { OnboardingProvider, useOnboarding } from "@/features/onboarding/OnboardingContext";
 import { useTranslation } from "react-i18next";
 import { useStartupUpdate } from "@/shared/lib/useStartupUpdate";
+import { FONTS, useAppFonts } from "@/shared/fonts";
 import "@/shared/lib/i18n";
 
 export { ExpoErrorBoundary as ErrorBoundary };
@@ -29,7 +30,7 @@ function AppStack() {
 
   if (onboardingLoading || authLoading) {
     return (
-      <View style={[styles.loading, { backgroundColor: theme.background }]}>
+      <View style={[styles.loading, { backgroundColor: theme.page }]}>
         <Text style={[styles.loadingText, { color: theme.textTertiary }]}>{t("common.loading")}</Text>
       </View>
     );
@@ -52,7 +53,7 @@ function AppStack() {
             animation: "default",
             sheetAllowedDetents: "fitToContents",
             sheetGrabberVisible: true,
-            contentStyle: { backgroundColor: theme.background },
+            contentStyle: { backgroundColor: theme.page },
           }}
         />
         <Stack.Screen
@@ -62,7 +63,7 @@ function AppStack() {
             animation: "default",
             sheetAllowedDetents: "fitToContents",
             sheetGrabberVisible: true,
-            // Lighter than the black monitor behind it, like iOS's own sheets.
+            // A step lighter than the monitor behind it.
             contentStyle: { backgroundColor: theme.surface },
           }}
         />
@@ -78,19 +79,23 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   loadingText: {
-    fontSize: 16,
+    fontFamily: FONTS.mono,
+    fontSize: 14,
   },
 });
 
 export default function RootLayout() {
   const updateChecked = useStartupUpdate();
+  // Bundled with the app, so this takes a moment at most; the splash stays up meanwhile.
+  const fontsReady = useAppFonts();
+  const ready = updateChecked && fontsReady;
 
   useEffect(() => {
-    if (updateChecked) SplashScreen.hide();
-  }, [updateChecked]);
+    if (ready) SplashScreen.hide();
+  }, [ready]);
 
   // Nothing mounts (no polling, no alarm) until we know the app will not restart into an update.
-  if (!updateChecked) return null;
+  if (!ready) return null;
 
   return (
     <SettingsProvider>

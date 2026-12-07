@@ -68,7 +68,7 @@ export function MonitorContainer({ credentials }: Props) {
       ? t("monitor.lowVolume", { percent: Math.round(volume * 100) })
       : null;
   const delta = settings.showDelta ? getDelta(history, reading) : null;
-  const display = getReadingDisplay(reading, now, settings, { normal: theme.text, noData: theme.textTertiary });
+  const display = getReadingDisplay(reading, now, settings, theme);
   const blinkOpacity = useBlink(isUrgentLevel(alarmLevel) && !display.isNoData);
   const minutesLeft = snoozeMinutesLeft(snoozeUntil, now);
   const alarmRinging = isAlarmRinging(lastAlarmAt, snoozeUntil, now);
@@ -98,7 +98,7 @@ export function MonitorContainer({ credentials }: Props) {
       split={layout.split}
       columnWidth={layout.columnWidth}
       readingFontSize={layout.readingFontSize}
-      status={getStatusText(reading, connected)}
+      status={getStatusText(reading, connected, theme)}
       delta={delta === null ? null : formatDelta(delta, settings.unit)}
       blinkOpacity={blinkOpacity}
       nightDim={nightDim}

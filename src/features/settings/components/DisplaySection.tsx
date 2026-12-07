@@ -1,8 +1,8 @@
-import { Switch } from "react-native";
 import { useTranslation } from "react-i18next";
 import { ChartSpline, Clock, Diff, History, Moon, Palette, Ruler } from "lucide-react-native";
 import { TREND_WINDOW_HOURS, type Settings, type ThemeColors } from "../types";
 import { Section } from "./Section";
+import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Segmented } from "./Segmented";
 
@@ -40,16 +40,16 @@ export function DisplaySection({ settings, theme, onChange }: Props) {
         />
       </Row>
       <Row label={t("settings.coloredValues")} icon={Palette} info={t("settings.info.coloredValues")} theme={theme}>
-        <Switch value={settings.coloredValues} onValueChange={(coloredValues) => onChange({ coloredValues })} />
+        <Toggle theme={theme} value={settings.coloredValues} onValueChange={(coloredValues) => onChange({ coloredValues })} />
       </Row>
       <Row label={t("settings.clock")} icon={Clock} info={t("settings.info.clock")} theme={theme}>
-        <Switch value={settings.showClock} onValueChange={(showClock) => onChange({ showClock })} />
+        <Toggle theme={theme} value={settings.showClock} onValueChange={(showClock) => onChange({ showClock })} />
       </Row>
       <Row label={t("settings.delta")} icon={Diff} info={t("settings.info.delta")} theme={theme}>
-        <Switch value={settings.showDelta} onValueChange={(showDelta) => onChange({ showDelta })} />
+        <Toggle theme={theme} value={settings.showDelta} onValueChange={(showDelta) => onChange({ showDelta })} />
       </Row>
       <Row label={t("settings.trendLine")} icon={ChartSpline} info={t("settings.info.trendLine")} theme={theme}>
-        <Switch value={settings.showTrendLine} onValueChange={(showTrendLine) => onChange({ showTrendLine })} />
+        <Toggle theme={theme} value={settings.showTrendLine} onValueChange={(showTrendLine) => onChange({ showTrendLine })} />
       </Row>
       {settings.showTrendLine && (
         <Row label={t("settings.trendWindow")} icon={History} info={t("settings.info.trendWindow")} theme={theme}>

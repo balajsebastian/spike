@@ -1,6 +1,6 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { COLORS } from "@/shared/colors";
+import { FONTS } from "@/shared/fonts";
 import type { ThemeColors } from "@/features/settings/types";
 
 interface Props {
@@ -15,11 +15,11 @@ export function CredentialsNotice({ reason, theme, onLoginAgain }: Props) {
 
   return (
     <View style={styles.box}>
-      <Text style={styles.text}>
+      <Text style={[styles.text, { color: theme.low }]}>
         {t(reason === "locked" ? "monitor.accountLocked" : "monitor.credentialsRejected")}
       </Text>
-      <TouchableOpacity style={[styles.button, { backgroundColor: theme.text }]} onPress={onLoginAgain}>
-        <Text style={[styles.buttonText, { color: theme.background }]}>{t("monitor.loginAgain")}</Text>
+      <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: theme.text }]} onPress={onLoginAgain}>
+        <Text style={[styles.buttonText, { color: theme.onPrimary }]}>{t("monitor.loginAgain")}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -30,21 +30,23 @@ const styles = StyleSheet.create({
     marginTop: 24,
     paddingHorizontal: 32,
     alignItems: "center",
-    gap: 14,
+    gap: 16,
   },
   text: {
+    fontFamily: FONTS.medium,
     fontSize: 16,
-    fontWeight: "600",
-    color: COLORS.danger,
+    lineHeight: 24,
     textAlign: "center",
   },
   button: {
+    height: 48,
     paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 999,
+    borderRadius: 12,
+    borderCurve: "continuous",
+    justifyContent: "center",
   },
   buttonText: {
+    fontFamily: FONTS.medium,
     fontSize: 16,
-    fontWeight: "600",
   },
 });

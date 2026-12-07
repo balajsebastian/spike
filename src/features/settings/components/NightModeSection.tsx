@@ -1,13 +1,14 @@
-import { Switch } from "react-native";
 import { useTranslation } from "react-i18next";
 import { BellRing, MoonStar, SunDim, Sunrise, Sunset } from "lucide-react-native";
 import type { Settings, ThemeColors } from "../types";
 import { orderNightThresholds, type NightTimeKey, type StepDirection, type ThresholdKey } from "../helpers/steppers";
 import { formatClock } from "../helpers/format";
 import { Section } from "./Section";
+import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Stepper } from "./Stepper";
-import { NIGHT_THRESHOLD_ROWS, ThresholdRows } from "./ThresholdsSection";
+import { NIGHT_THRESHOLD_ROWS, thresholdRows } from "./ThresholdsSection";
+import { ThresholdRuler } from "./ThresholdRuler";
 
 interface Props {
   settings: Settings;
@@ -25,7 +26,8 @@ export function NightModeSection({ settings, theme, onChange, onStepTime, onStep
   return (
     <Section title={t("settings.sections.night")} theme={theme}>
       <Row label={t("settings.nightMode")} icon={MoonStar} info={t("settings.info.nightMode")} theme={theme}>
-        <Switch
+        <Toggle
+          theme={theme}
           value={settings.nightModeEnabled}
           // Urgent Low may have moved up while this was off; keep the night thresholds above it.
           onValueChange={(nightModeEnabled) => onChange({ nightModeEnabled, ...orderNightThresholds(settings) })}
@@ -61,7 +63,8 @@ export function NightModeSection({ settings, theme, onChange, onStepTime, onStep
             info={t("settings.info.nightThresholds")}
             theme={theme}
           >
-            <Switch
+            <Toggle
+              theme={theme}
               value={settings.nightThresholdsEnabled}
               // Urgent Low may have moved up while these were off; keep them above it.
               onValueChange={(nightThresholdsEnabled) =>
@@ -70,7 +73,19 @@ export function NightModeSection({ settings, theme, onChange, onStepTime, onStep
             />
           </Row>
           {settings.nightThresholdsEnabled && (
-            <ThresholdRows rows={NIGHT_THRESHOLD_ROWS} settings={settings} theme={theme} onStep={onStepThreshold} />
+            <>
+              <ThresholdRuler
+                thresholds={{
+                  urgentLow: settings.urgentLowThreshold,
+                  low: settings.nightLowThreshold,
+                  high: settings.nightHighThreshold,
+                  urgentHigh: settings.nightUrgentHighThreshold,
+                }}
+                unit={settings.unit}
+                theme={theme}
+              />
+              {thresholdRows(NIGHT_THRESHOLD_ROWS, { settings, theme, onStep: onStepThreshold }, t)}
+            </>
           )}
         </>
       )}

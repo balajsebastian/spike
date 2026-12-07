@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { useTranslation } from "react-i18next";
-import { COLORS } from "@/shared/colors";
 import type { ThemeColors } from "@/features/settings/types";
+import { FONTS } from "@/shared/fonts";
 
 interface Props {
   /** Minutes left while snoozed, otherwise null. */
@@ -14,14 +14,18 @@ interface Props {
   onCancelSnooze: () => void;
 }
 
-/** "Snooze 5m" while alarming, "Snoozed 3m — tap to cancel" while snoozed. */
+/** "Snooze 5 min" while alarming, "Snoozed 3 min · tap to cancel" while snoozed. */
 export function SnoozeControl({ snoozedMinutesLeft, canSnooze, snoozeMinutes, theme, onSnooze, onCancelSnooze }: Props) {
   const { t } = useTranslation();
 
   if (snoozedMinutesLeft !== null) {
     return (
-      <TouchableOpacity style={[styles.badge, { backgroundColor: theme.border }]} onPress={onCancelSnooze}>
-        <Text style={[styles.badgeText, { color: theme.text }]}>
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={[styles.snoozed, { backgroundColor: theme.surface, borderColor: theme.border }]}
+        onPress={onCancelSnooze}
+      >
+        <Text style={[styles.snoozedText, { color: theme.textSecondary }]}>
           {t("monitor.snoozed", { count: snoozedMinutesLeft })}
         </Text>
       </TouchableOpacity>
@@ -30,35 +34,40 @@ export function SnoozeControl({ snoozedMinutesLeft, canSnooze, snoozeMinutes, th
 
   if (!canSnooze) return null;
 
+  // The one primary action on the monitor: off-white on dark, ink on light.
   return (
-    <TouchableOpacity style={styles.button} onPress={onSnooze}>
-      <Text style={styles.buttonText}>{t("monitor.snooze", { count: snoozeMinutes })}</Text>
+    <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: theme.text }]} onPress={onSnooze}>
+      <Text style={[styles.buttonText, { color: theme.onPrimary }]}>{t("monitor.snooze", { count: snoozeMinutes })}</Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
-    marginTop: 16,
-    backgroundColor: COLORS.warning,
-    borderRadius: 28,
-    paddingHorizontal: 32,
-    paddingVertical: 10,
+    marginTop: 24,
+    height: 48,
+    paddingHorizontal: 24,
+    borderRadius: 12,
+    borderCurve: "continuous",
+    justifyContent: "center",
   },
   buttonText: {
+    fontFamily: FONTS.medium,
     fontSize: 16,
-    fontWeight: "600",
-    color: "#000",
   },
-  badge: {
-    marginTop: 16,
-    marginHorizontal: 20,
-    borderRadius: 28,
-    paddingHorizontal: 24,
-    paddingVertical: 10,
+  snoozed: {
+    marginTop: 24,
+    marginHorizontal: 24,
+    height: 48,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    borderCurve: "continuous",
+    borderWidth: StyleSheet.hairlineWidth,
+    justifyContent: "center",
   },
-  badgeText: {
-    fontSize: 16,
+  snoozedText: {
+    fontFamily: FONTS.regular,
+    fontSize: 15,
     textAlign: "center",
   },
 });

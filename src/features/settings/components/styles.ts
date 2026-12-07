@@ -1,44 +1,53 @@
 import { StyleSheet } from "react-native";
+import { FONTS } from "@/shared/fonts";
 
-export const ICON_SIZE = 30;
+export const ICON_SIZE = 18;
+export const ICON_STROKE = 1.5;
 export const ROW_PADDING = 16;
 export const ICON_GAP = 12;
 
-/** Shared styles for the iOS-style grouped lists (settings, sound picker). */
+/** Shared styles for the grouped lists (settings, sound picker). Everything sits on a 4pt grid. */
 export const listStyles = StyleSheet.create({
   section: {
     marginHorizontal: 16,
     marginTop: 24,
   },
   sectionHeader: {
+    fontFamily: FONTS.medium,
     fontSize: 13,
-    fontWeight: "600",
+    lineHeight: 20,
     paddingHorizontal: ROW_PADDING,
     paddingBottom: 8,
-    textTransform: "uppercase",
-    letterSpacing: 0.4,
   },
   sectionFooter: {
+    fontFamily: FONTS.regular,
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 20,
     paddingHorizontal: ROW_PADDING,
     paddingTop: 8,
   },
   card: {
-    borderRadius: 22,
+    borderRadius: 16,
     borderCurve: "continuous",
+    borderWidth: StyleSheet.hairlineWidth,
     overflow: "hidden",
   },
+  // Starts under the labels, so the icons read as one column.
   separator: {
     height: StyleSheet.hairlineWidth,
     marginLeft: ROW_PADDING + ICON_SIZE + ICON_GAP,
+  },
+  separatorPlain: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: ROW_PADDING,
   },
   row: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: ROW_PADDING,
-    paddingVertical: 10,
+    paddingLeft: ROW_PADDING,
+    paddingRight: 12,
+    paddingVertical: 8,
     minHeight: 52,
   },
   rowLeading: {
@@ -47,14 +56,6 @@ export const listStyles = StyleSheet.create({
     gap: ICON_GAP,
     flexShrink: 1,
   },
-  iconBadge: {
-    width: ICON_SIZE,
-    height: ICON_SIZE,
-    borderRadius: 8,
-    borderCurve: "continuous",
-    alignItems: "center",
-    justifyContent: "center",
-  },
   rowInfo: {
     flexDirection: "row",
     alignItems: "center",
@@ -62,7 +63,9 @@ export const listStyles = StyleSheet.create({
     flexShrink: 1,
   },
   rowLabel: {
-    fontSize: 16,
+    fontFamily: FONTS.regular,
+    fontSize: 15,
+    lineHeight: 22,
     flexShrink: 1,
   },
   rowTrailing: {
@@ -74,44 +77,52 @@ export const listStyles = StyleSheet.create({
     gap: 4,
     flexShrink: 1,
   },
+  navValue: {
+    fontFamily: FONTS.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    flexShrink: 1,
+  },
   segmented: {
     flexDirection: "row",
+    gap: 2,
+    padding: 2,
     borderRadius: 10,
     borderCurve: "continuous",
-    padding: 2,
   },
   segmentedBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 6,
+    height: 32,
+    paddingHorizontal: 12,
     borderRadius: 8,
     borderCurve: "continuous",
+    alignItems: "center",
+    justifyContent: "center",
   },
   segmentedText: {
+    fontFamily: FONTS.medium,
     fontSize: 14,
-    fontWeight: "600",
   },
   stepper: {
     flexDirection: "row",
     alignItems: "center",
     borderRadius: 10,
     borderCurve: "continuous",
-    padding: 2,
   },
   stepperBtn: {
-    width: 34,
-    height: 32,
+    width: 32,
+    height: 36,
     alignItems: "center",
     justifyContent: "center",
   },
   stepperBtnText: {
-    fontSize: 20,
-    fontWeight: "500",
+    fontFamily: FONTS.regular,
+    fontSize: 18,
   },
   stepperValue: {
-    fontSize: 14,
-    fontWeight: "600",
-    minWidth: 78,
+    fontFamily: FONTS.monoMedium,
+    fontSize: 13,
+    lineHeight: 16,
+    minWidth: 72,
     textAlign: "center",
-    fontVariant: ["tabular-nums"],
   },
 });

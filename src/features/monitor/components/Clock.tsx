@@ -1,5 +1,6 @@
 import { StyleSheet, Text } from "react-native";
 import type { ThemeColors } from "@/features/settings/types";
+import { FONTS } from "@/shared/fonts";
 import { useMinuteClock } from "../hooks/useMinuteClock";
 import { formatTimeOfDay, uses24HourClock } from "../helpers/clock";
 
@@ -23,8 +24,8 @@ const styles = StyleSheet.create({
   clock: {
     position: "absolute",
     alignSelf: "center",
-    fontSize: 40,
-    fontWeight: "600",
-    fontVariant: ["tabular-nums"],
+    fontFamily: FONTS.mono,
+    fontSize: 32,
+    lineHeight: 40,
   },
 });

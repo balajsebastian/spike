@@ -1,4 +1,5 @@
 import { Animated, StyleSheet, Text, View } from "react-native";
+import { FONTS } from "@/shared/fonts";
 
 interface Props {
   /** Formatted value, or "--" when there is no fresh reading. */
@@ -15,10 +16,12 @@ interface Props {
   statusColor: string;
 }
 
-// The arrow keeps its proportion to the number (80 / 180).
-const TREND_ARROW_RATIO = 0.45;
-// Small enough that "−12" / "+0.7" stays within the arrow's width (helpers/layout.ts doesn't reserve more).
-const DELTA_RATIO = 0.16;
+// The arrow keeps its proportion to the number.
+const TREND_ARROW_RATIO = 0.42;
+// Big enough to read from the bed; "+0.7" in Geist Mono is about as wide as "↓↓" (helpers/layout.ts reserves that).
+const DELTA_RATIO = 0.24;
+// Large display figures sit a little tighter.
+const READING_TRACKING = -0.03;
 // Tight line box around the arrow, so the delta sits right under it.
 const ARROW_LINE_HEIGHT = 1.1;
 
@@ -44,7 +47,7 @@ export function GlucoseDisplay({ value, trendArrow, delta, color, fontSize, opac
   return (
     <>
       <Animated.View style={[styles.readingRow, { opacity }]}>
-        <Text style={[styles.reading, { color, fontSize }]} numberOfLines={1} allowFontScaling={false}>
+        <Text style={[styles.reading, { color, fontSize, letterSpacing: fontSize * READING_TRACKING }]} numberOfLines={1} allowFontScaling={false}>
           {value}
         </Text>
         {trendArrow && (
@@ -77,7 +80,7 @@ const styles = StyleSheet.create({
   // The size comes from the screen (helpers/layout.ts), so the text is never auto-shrunk
   // and ignores the system text size (Larger Text would push it past the screen edge).
   reading: {
-    fontWeight: "700",
+    fontFamily: FONTS.semibold,
     fontVariant: ["tabular-nums"],
   },
   trendColumn: {
@@ -85,13 +88,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   trend: {
-    fontWeight: "700",
+    fontFamily: FONTS.medium,
   },
   delta: {
-    fontWeight: "600",
-    fontVariant: ["tabular-nums"],
+    fontFamily: FONTS.monoMedium,
   },
   status: {
-    fontSize: 36,
+    fontFamily: FONTS.mono,
+    fontSize: 20,
+    lineHeight: 28,
+    marginTop: 4,
   },
 });

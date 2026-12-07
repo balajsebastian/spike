@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Download, X } from "lucide-react-native";
-import { COLORS } from "@/shared/colors";
+import { FONTS } from "@/shared/fonts";
 import type { ThemeColors } from "@/features/settings/types";
 
 interface Props {
@@ -17,15 +17,20 @@ export function UpdateBanner({ theme, top, onUpdate, onDismiss }: Props) {
 
   return (
     <View style={[styles.banner, { top, backgroundColor: theme.surface, borderColor: theme.border }]}>
-      <Download size={18} color={COLORS.accent} />
+      <Download size={18} color={theme.textSecondary} strokeWidth={1.5} />
       <Text style={[styles.text, { color: theme.text }]} numberOfLines={2}>
         {t("storeUpdate.available")}
       </Text>
-      <TouchableOpacity style={styles.button} onPress={onUpdate}>
-        <Text style={styles.buttonText}>{t("storeUpdate.update")}</Text>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        style={[styles.button, { backgroundColor: theme.text }]}
+        onPress={onUpdate}
+        accessibilityRole="button"
+      >
+        <Text style={[styles.buttonText, { color: theme.onPrimary }]}>{t("storeUpdate.update")}</Text>
       </TouchableOpacity>
-      <TouchableOpacity onPress={onDismiss} hitSlop={10} accessibilityLabel={t("storeUpdate.later")}>
-        <X size={18} color={theme.textSecondary} />
+      <TouchableOpacity onPress={onDismiss} hitSlop={10} accessibilityRole="button" accessibilityLabel={t("storeUpdate.later")}>
+        <X size={18} color={theme.textTertiary} strokeWidth={1.5} />
       </TouchableOpacity>
     </View>
   );
@@ -40,27 +45,29 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    paddingLeft: 14,
+    gap: 12,
+    paddingLeft: 16,
     paddingRight: 12,
-    paddingVertical: 10,
-    borderRadius: 14,
+    paddingVertical: 8,
+    borderRadius: 16,
+    borderCurve: "continuous",
     borderWidth: StyleSheet.hairlineWidth,
   },
   text: {
     flex: 1,
+    fontFamily: FONTS.regular,
     fontSize: 14,
-    fontWeight: "500",
+    lineHeight: 20,
   },
   button: {
-    backgroundColor: COLORS.accent,
-    borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
+    height: 32,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    borderCurve: "continuous",
+    justifyContent: "center",
   },
   buttonText: {
-    color: "#fff",
+    fontFamily: FONTS.medium,
     fontSize: 14,
-    fontWeight: "600",
   },
 });

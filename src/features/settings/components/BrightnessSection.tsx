@@ -1,9 +1,9 @@
-import { Switch } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Sun, SunMedium } from "lucide-react-native";
 import type { Settings, ThemeColors } from "../types";
 import type { StepDirection } from "../helpers/steppers";
 import { Section } from "./Section";
+import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Stepper } from "./Stepper";
 
@@ -20,7 +20,7 @@ export function BrightnessSection({ settings, theme, onChange, onStepDayBrightne
   return (
     <Section title={t("settings.sections.brightness")} theme={theme}>
       <Row label={t("settings.dayBrightnessEnabled")} icon={Sun} info={t("settings.info.dayBrightness")} theme={theme}>
-        <Switch
+        <Toggle theme={theme}
           value={settings.dayBrightnessEnabled}
           onValueChange={(dayBrightnessEnabled) => onChange({ dayBrightnessEnabled })}
         />

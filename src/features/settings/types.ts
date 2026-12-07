@@ -120,34 +120,63 @@ export const DEFAULT_SETTINGS: Settings = {
   nightUrgentHighThreshold: 250,
 };
 
+/**
+ * Ink neutrals: a near-black blue for night use, and its light counterpart. The chrome stays neutral;
+ * color only comes from the glucose state (`ok`, `high`, `low`), toned for each background.
+ */
 export interface ThemeColors {
+  /** The monitor, darkest so it glows least at night. */
   background: string;
+  /** Behind the settings list and the other screens. */
+  page: string;
+  /** Cards. */
   surface: string;
+  /** Controls inside cards: segmented, stepper, switch track. */
+  raised: string;
   text: string;
   textSecondary: string;
   textTertiary: string;
+  /** Hairlines: the text color at 8%. */
   border: string;
-  iconBadge: string;
+  /** The target range band in the trend chart. */
+  band: string;
+  /** Text on a `text`-colored (off-white / ink) button. */
+  onPrimary: string;
+  ok: string;
+  high: string;
+  low: string;
 }
 
 export const THEMES: Record<"dark" | "light", ThemeColors> = {
   dark: {
-    background: "#000",
-    surface: "#1c1c1e",
-    text: "#fff",
-    textSecondary: "#999",
-    textTertiary: "#555",
-    border: "#333",
-    iconBadge: "#3a3a3c",
+    background: "#07080d",
+    page: "#0b0d14",
+    surface: "#11141c",
+    raised: "#1a1e28",
+    text: "#eef0f5",
+    textSecondary: "#a3a9b8",
+    textTertiary: "#7a8296",
+    border: "rgba(238, 240, 245, 0.08)",
+    band: "rgba(238, 240, 245, 0.05)",
+    onPrimary: "#0b0d14",
+    ok: "#4cc38a",
+    high: "#f5a524",
+    low: "#e5484d",
   },
   light: {
-    background: "#f2f2f7",
-    surface: "#fff",
-    text: "#000",
-    textSecondary: "#666",
-    textTertiary: "#999",
-    border: "#c6c6c8",
-    iconBadge: "#8e8e93",
+    background: "#f5f7fa",
+    page: "#f5f7fa",
+    surface: "#ffffff",
+    raised: "#eceff4",
+    text: "#111827",
+    textSecondary: "#4b5565",
+    textTertiary: "#6b7487",
+    border: "rgba(17, 24, 39, 0.08)",
+    band: "rgba(17, 24, 39, 0.05)",
+    onPrimary: "#ffffff",
+    ok: "#16a34a",
+    high: "#b45309",
+    low: "#dc2626",
   },
 };
 

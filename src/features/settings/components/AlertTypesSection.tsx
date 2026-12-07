@@ -1,4 +1,3 @@
-import { Switch } from "react-native";
 import { useTranslation } from "react-i18next";
 import {
   ArrowDown,
@@ -17,6 +16,7 @@ import {
 import type { Settings, ThemeColors } from "../types";
 import type { StepDirection } from "../helpers/steppers";
 import { Section } from "./Section";
+import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Stepper } from "./Stepper";
 
@@ -73,11 +73,11 @@ export function AlertTypesSection({
           info={infoKey && t(infoKey, { count: predictionMinutes })}
           theme={theme}
         >
-          <Switch value={settings[key]} onValueChange={(value) => onChange({ [key]: value })} />
+          <Toggle theme={theme} value={settings[key]} onValueChange={(value) => onChange({ [key]: value })} />
         </Row>
       ))}
       <Row label={t("settings.noData")} icon={WifiOff} info={t("settings.info.noData")} theme={theme}>
-        <Switch value={settings.noDataEnabled} onValueChange={(noDataEnabled) => onChange({ noDataEnabled })} />
+        <Toggle theme={theme} value={settings.noDataEnabled} onValueChange={(noDataEnabled) => onChange({ noDataEnabled })} />
       </Row>
       {settings.noDataEnabled && (
         <Row label={t("settings.noDataAfter")} icon={Timer} info={t("settings.info.noDataAfter")} theme={theme}>

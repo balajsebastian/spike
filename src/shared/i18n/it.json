@@ -35,6 +35,7 @@
   "login": {
     "subtitle": "Collega il tuo sensore",
     "connect": "Collega",
+    "region": "Regione",
     "dexcom": {
       "field1": "Nome utente, email o telefono",
       "field2": "Password",
@@ -67,13 +68,13 @@
     }
   },
   "monitor": {
-    "connecting": "CONNESSIONE...",
-    "noData": "NESSUN DATO",
-    "stale": "VECCHIO · {{count}} min fa",
-    "delayed": "IN RITARDO · {{count}} min fa",
+    "connecting": "Connessione…",
+    "noData": "Nessun dato",
+    "stale": "Vecchio · {{count}} min fa",
+    "delayed": "In ritardo · {{count}} min fa",
     "justNow": "proprio ora",
     "minutesAgo": "{{count}} min fa",
-    "snoozed": "Posposto {{count}} min — tocca per annullare",
+    "snoozed": "Posposto {{count}} min · tocca per annullare",
     "snooze": "Posponi {{count}} min",
     "credentialsRejected": "Il tuo account CGM ha rifiutato la password salvata. Spike ha smesso di controllare la glicemia per evitare il blocco dell'account. Accedi di nuovo per riattivare gli allarmi.",
     "accountLocked": "Il tuo account CGM è temporaneamente bloccato dopo troppi accessi non riusciti. Spike ha smesso di controllare la glicemia. Attendi un po', poi accedi di nuovo.",
@@ -84,14 +85,14 @@
   },
   "settings": {
     "sections": {
-      "display": "SCHERMO",
-      "brightness": "LUMINOSITÀ",
-      "night": "NOTTE",
-      "thresholds": "SOGLIE DI AVVISO",
-      "alertTypes": "TIPI DI AVVISO",
-      "sounds": "SUONI DI ALLARME",
-      "alarm": "ALLARME",
-      "about": "INFORMAZIONI"
+      "display": "Schermo",
+      "brightness": "Luminosità",
+      "night": "Notte",
+      "thresholds": "Soglie di avviso",
+      "alertTypes": "Tipi di avviso",
+      "sounds": "Suoni di allarme",
+      "alarm": "Allarme",
+      "about": "Informazioni"
     },
     "theme": "Tema",
     "themeDark": "Scuro",

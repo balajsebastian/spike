@@ -8,13 +8,14 @@ export const CLOCK_HEIGHT = 64;
 const VERTICAL_PADDING = 40;
 const TREND_GAP = 24;
 const SIDE_MARGIN = 24;
-const STACKED_TREND = { maxWidth: 640, portraitHeight: 150 };
-const SPLIT_TREND_MAX_HEIGHT = 220;
-// Width of the reading relative to the font size: 3 bold tabular digits (~0.62 em each),
-// the decimal point in mmol/L ("10.5"), and the arrow (45% of the font, ~1 em wide) with its margin.
-const DIGIT_EM = 0.62;
-const DECIMAL_POINT_EM = 0.3;
-const ARROW_EM = 0.45 + 0.05;
+const STACKED_TREND = { maxWidth: 640, portraitHeight: 128 };
+const SPLIT_TREND_MAX_HEIGHT = 160;
+// Width of the reading relative to the font size: 3 tabular Geist SemiBold digits (0.624 em, tracked −0.03),
+// the decimal point in mmol/L ("10.5"), and the arrow column with its margin. That column is as wide as "↓↓"
+// (2 × 0.71 em at 42% of the font) or a 4-character Geist Mono delta ("+0.7", 4 × 0.6 em at 24%), about 0.6 em.
+const DIGIT_EM = 0.6;
+const DECIMAL_POINT_EM = 0.25;
+const ARROW_EM = 0.6 + 0.05;
 const READING_SIDE_PADDING = 40;
 
 function readingWidthEm(unit: "mgdl" | "mmol"): number {

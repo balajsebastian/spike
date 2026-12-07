@@ -11,7 +11,7 @@ interface Props<T extends string> {
 
 export function Segmented<T extends string>({ options, value, onChange, theme }: Props<T>) {
   return (
-    <View style={[listStyles.segmented, { backgroundColor: theme.background }]}>
+    <View style={[listStyles.segmented, { backgroundColor: theme.raised }]}>
       {options.map((opt) => {
         const selected = value === opt.value;
         return (
@@ -19,8 +19,10 @@ export function Segmented<T extends string>({ options, value, onChange, theme }:
             key={opt.value}
             style={[listStyles.segmentedBtn, selected && { backgroundColor: theme.text }]}
             onPress={() => onChange(opt.value)}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
           >
-            <Text style={[listStyles.segmentedText, { color: selected ? theme.background : theme.textSecondary }]}>
+            <Text style={[listStyles.segmentedText, { color: selected ? theme.onPrimary : theme.textSecondary }]}>
               {opt.label}
             </Text>
           </TouchableOpacity>

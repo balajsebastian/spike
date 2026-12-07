@@ -1,6 +1,7 @@
 import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { EdgeInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
+import { FONTS } from "@/shared/fonts";
 import type { AlarmSoundKind, Settings, ThemeColors } from "../types";
 import type { NightTimeKey, StepDirection, ThresholdKey } from "../helpers/steppers";
 import { DisplaySection } from "./DisplaySection";
@@ -51,7 +52,7 @@ export function SettingsView({
   const { t } = useTranslation();
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View style={[styles.container, { backgroundColor: theme.page }]}>
       {/* On iOS the native tab bar floats over the content, so the system insets the scroll view for it. */}
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
@@ -118,14 +119,18 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   title: {
-    fontSize: 34,
-    fontWeight: "700",
+    fontFamily: FONTS.medium,
+    fontSize: 32,
+    lineHeight: 40,
+    letterSpacing: -0.64,
     paddingHorizontal: 32,
     paddingTop: 8,
   },
   versionFooter: {
-    fontSize: 13,
+    fontFamily: FONTS.mono,
+    fontSize: 12,
+    lineHeight: 16,
     textAlign: "center",
-    marginTop: 28,
+    marginTop: 32,
   },
 });

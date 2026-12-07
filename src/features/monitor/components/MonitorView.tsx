@@ -1,7 +1,7 @@
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import type { GlucoseReading } from "@/shared/types";
-import { COLORS } from "@/shared/colors";
+import { FONTS } from "@/shared/fonts";
 import type { Settings, ThemeColors } from "@/features/settings/types";
 import type { ReadingDisplay } from "../helpers/display";
 import { GlucoseDisplay } from "./GlucoseDisplay";
@@ -106,10 +106,10 @@ export function MonitorView({
         />
       )}
 
-      {error && !credentialsRejected && <Text style={styles.error}>{error}</Text>}
+      {error && !credentialsRejected && <Text style={[styles.error, { color: theme.low }]}>{error}</Text>}
 
       {volumeWarning && (
-        <Text style={styles.volumeWarning} allowFontScaling={false}>
+        <Text style={[styles.volumeWarning, { color: theme.high }]} allowFontScaling={false}>
           {volumeWarning}
         </Text>
       )}
@@ -148,16 +148,17 @@ const styles = StyleSheet.create({
     backgroundColor: "#000",
   },
   error: {
-    fontSize: 12,
-    color: COLORS.danger,
+    fontFamily: FONTS.regular,
+    fontSize: 13,
+    lineHeight: 20,
     marginTop: 20,
     paddingHorizontal: 20,
     textAlign: "center",
   },
   volumeWarning: {
+    fontFamily: FONTS.medium,
     fontSize: 14,
-    fontWeight: "600",
-    color: COLORS.warning,
+    lineHeight: 20,
     marginTop: 16,
     paddingHorizontal: 20,
     textAlign: "center",

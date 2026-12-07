@@ -7,21 +7,25 @@ interface Props {
   title?: string;
   footer?: string | false;
   footerColor?: string;
+  /** Rows without icons: the separators start at the row's edge instead of under the labels. */
+  plain?: boolean;
   theme: ThemeColors;
   children: ReactNode;
 }
 
-/** A titled card of rows with hairline separators between them, iOS inset-grouped style. */
-export function Section({ title, footer, footerColor, theme, children }: Props) {
+/** A titled card of rows with hairline separators between them. */
+export function Section({ title, footer, footerColor, plain, theme, children }: Props) {
   const rows = flattenChildren(children);
 
   return (
     <View style={listStyles.section}>
       {title && <Text style={[listStyles.sectionHeader, { color: theme.textSecondary }]}>{title}</Text>}
-      <View style={[listStyles.card, { backgroundColor: theme.surface }]}>
+      <View style={[listStyles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
         {rows.map((row, index) => (
           <View key={index}>
-            {index > 0 && <View style={[listStyles.separator, { backgroundColor: theme.border }]} />}
+            {index > 0 && (
+              <View style={[plain ? listStyles.separatorPlain : listStyles.separator, { backgroundColor: theme.border }]} />
+            )}
             {row}
           </View>
         ))}

@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { Alert, Pressable, Text, View } from "react-native";
 import { Info, type LucideIcon } from "lucide-react-native";
 import type { ThemeColors } from "../types";
-import { IconBadge } from "./IconBadge";
+import { RowIcon } from "./RowIcon";
 import { listStyles } from "./styles";
 
-const INFO_ICON_SIZE = 16;
+const INFO_ICON_SIZE = 14;
 
 interface Props {
   label: string;
@@ -27,7 +27,7 @@ export function Row({ label, icon, info, theme, children }: Props) {
   return (
     <View style={listStyles.row}>
       <View style={listStyles.rowLeading}>
-        {icon && <IconBadge icon={icon} backgroundColor={theme.iconBadge} />}
+        {icon && <RowIcon icon={icon} color={theme.textTertiary} />}
         {info ? (
           <Pressable
             style={listStyles.rowInfo}
@@ -37,7 +37,7 @@ export function Row({ label, icon, info, theme, children }: Props) {
             accessibilityHint={info}
           >
             {labelText}
-            <Info size={INFO_ICON_SIZE} color={theme.textTertiary} />
+            <Info size={INFO_ICON_SIZE} color={theme.textTertiary} strokeWidth={1.5} />
           </Pressable>
         ) : (
           labelText

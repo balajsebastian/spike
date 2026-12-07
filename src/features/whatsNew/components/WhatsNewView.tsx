@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { LucideIcon } from "lucide-react-native";
-import { COLORS } from "@/shared/colors";
+import { FONTS } from "@/shared/fonts";
 import type { ThemeColors } from "@/features/settings/types";
 import { DisclaimerPoint } from "@/features/onboarding/components/DisclaimerPoint";
 
@@ -18,7 +18,9 @@ export function WhatsNewView({ items, theme, onOpenSettings, onClose }: Props) {
   return (
     <View style={[styles.container, { backgroundColor: theme.surface }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: theme.text }]}>{t("whatsNew.title")}</Text>
+        <Text style={[styles.title, { color: theme.text }]} accessibilityRole="header">
+          {t("whatsNew.title")}
+        </Text>
       </View>
 
       <View style={styles.content}>
@@ -29,11 +31,21 @@ export function WhatsNewView({ items, theme, onOpenSettings, onClose }: Props) {
         </View>
 
         <View style={styles.buttons}>
-          <TouchableOpacity style={[styles.button, { backgroundColor: theme.border }]} onPress={onOpenSettings}>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={[styles.button, { backgroundColor: theme.raised }]}
+            onPress={onOpenSettings}
+            accessibilityRole="button"
+          >
             <Text style={[styles.buttonText, { color: theme.text }]}>{t("whatsNew.openSettings")}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.button, styles.primary]} onPress={onClose}>
-            <Text style={[styles.buttonText, styles.primaryText]}>{t("whatsNew.gotIt")}</Text>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={[styles.button, { backgroundColor: theme.text }]}
+            onPress={onClose}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.buttonText, { color: theme.onPrimary }]}>{t("whatsNew.gotIt")}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -49,12 +61,13 @@ const styles = StyleSheet.create({
   header: {
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 18,
+    paddingVertical: 16,
     paddingHorizontal: 16,
   },
   title: {
+    fontFamily: FONTS.medium,
     fontSize: 20,
-    fontWeight: "700",
+    lineHeight: 28,
     textAlign: "center",
   },
   content: {
@@ -72,19 +85,14 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
+    height: 48,
     alignItems: "center",
-    paddingVertical: 14,
-    borderRadius: 14,
+    justifyContent: "center",
+    borderRadius: 12,
     borderCurve: "continuous",
   },
-  primary: {
-    backgroundColor: COLORS.accent,
-  },
   buttonText: {
+    fontFamily: FONTS.medium,
     fontSize: 16,
-    fontWeight: "600",
-  },
-  primaryText: {
-    color: "#fff",
   },
 });

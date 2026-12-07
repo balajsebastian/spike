@@ -9,16 +9,16 @@ interface Props {
   theme: ThemeColors;
 }
 
-/** "−  value  +" capsule. */
+/** "−  value  +" capsule; the value is set in Geist Mono so it doesn't jump while stepping. */
 export function Stepper({ displayValue, onStep, theme }: Props) {
   return (
-    <View style={[listStyles.stepper, { backgroundColor: theme.background }]}>
-      <TouchableOpacity style={listStyles.stepperBtn} onPress={() => onStep(-1)} hitSlop={6}>
-        <Text style={[listStyles.stepperBtnText, { color: theme.text }]}>−</Text>
+    <View style={[listStyles.stepper, { backgroundColor: theme.raised }]}>
+      <TouchableOpacity style={listStyles.stepperBtn} onPress={() => onStep(-1)} hitSlop={6} accessibilityRole="button">
+        <Text style={[listStyles.stepperBtnText, { color: theme.textSecondary }]}>−</Text>
       </TouchableOpacity>
       <Text style={[listStyles.stepperValue, { color: theme.text }]}>{displayValue}</Text>
-      <TouchableOpacity style={listStyles.stepperBtn} onPress={() => onStep(1)} hitSlop={6}>
-        <Text style={[listStyles.stepperBtnText, { color: theme.text }]}>+</Text>
+      <TouchableOpacity style={listStyles.stepperBtn} onPress={() => onStep(1)} hitSlop={6} accessibilityRole="button">
+        <Text style={[listStyles.stepperBtnText, { color: theme.textSecondary }]}>+</Text>
       </TouchableOpacity>
     </View>
   );
