@@ -115,3 +115,38 @@ export function resizeRect(
 ): GridLayout | null {
   return withRect(layout, id, { ...layout.elements[id], w, h }, orientation);
 }
+
+const DEFAULT_LAYOUT: Record<Orientation, GridLayout> = {
+  portrait: {
+    version: 1,
+    elements: {
+      clock: { col: 1, row: 0, w: 4, h: 1 },
+      reading: { col: 0, row: 2, w: 6, h: 4 },
+      status: { col: 1, row: 6, w: 4, h: 1 },
+      trend: { col: 0, row: 8, w: 6, h: 3 },
+    },
+  },
+  landscape: {
+    version: 1,
+    elements: {
+      clock: { col: 4, row: 0, w: 4, h: 1 },
+      reading: { col: 0, row: 1, w: 6, h: 3 },
+      status: { col: 1, row: 4, w: 4, h: 1 },
+      trend: { col: 6, row: 1, w: 6, h: 4 },
+    },
+  },
+};
+
+/** The automatic layout expressed in cells: where the editor starts when nothing is saved. */
+export function defaultGridLayout(orientation: Orientation): GridLayout {
+  const { elements } = DEFAULT_LAYOUT[orientation];
+  return {
+    version: 1,
+    elements: {
+      reading: { ...elements.reading },
+      status: { ...elements.status },
+      trend: { ...elements.trend },
+      clock: { ...elements.clock },
+    },
+  };
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
 import {
+  defaultGridLayout,
   isRectValid,
   moveRect,
   rectsOverlap,
@@ -101,5 +102,12 @@ describe("resizeRect", () => {
 
   it("resizes into free cells", () => {
     expect(resizeRect(portrait, "clock", 4, 2, "portrait")?.elements.clock).toEqual({ col: 1, row: 0, w: 4, h: 2 });
+  });
+});
+
+describe("defaultGridLayout", () => {
+  it.each(["portrait", "landscape"] as const)("is valid in %s", (orientation) => {
+    const layout = defaultGridLayout(orientation);
+    expect(sanitizeGridLayout(layout, orientation)).toEqual(layout);
   });
 });
