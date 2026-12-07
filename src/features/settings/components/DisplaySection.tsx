@@ -1,19 +1,25 @@
+import { useWindowDimensions } from "react-native";
 import { useTranslation } from "react-i18next";
-import { ChartSpline, Clock, Diff, History, Moon, Palette, Ruler } from "lucide-react-native";
+import { ChartSpline, Clock, Diff, History, LayoutDashboard, Moon, Palette, Ruler } from "lucide-react-native";
 import { TREND_WINDOW_HOURS, type Settings, type ThemeColors } from "../types";
 import { Section } from "./Section";
 import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Segmented } from "./Segmented";
+import { NavRow } from "./NavRow";
 
 interface Props {
   settings: Settings;
   theme: ThemeColors;
   onChange: (partial: Partial<Settings>) => void;
+  onOpenLayoutEditor: () => void;
 }
 
-export function DisplaySection({ settings, theme, onChange }: Props) {
+export function DisplaySection({ settings, theme, onChange, onOpenLayoutEditor }: Props) {
   const { t } = useTranslation();
+  const { width, height } = useWindowDimensions();
+  // The editor edits the orientation the phone is in, so the row shows that one.
+  const layout = settings.monitorLayout[width > height ? "landscape" : "portrait"];
 
   return (
     <Section title={t("settings.sections.display")} theme={theme}>
@@ -61,6 +67,13 @@ export function DisplaySection({ settings, theme, onChange }: Props) {
           />
         </Row>
       )}
+      <NavRow
+        label={t("settings.monitorLayout")}
+        value={layout ? t("settings.layoutCustom") : t("settings.layoutAutomatic")}
+        icon={LayoutDashboard}
+        theme={theme}
+        onPress={onOpenLayoutEditor}
+      />
     </Section>
   );
 }

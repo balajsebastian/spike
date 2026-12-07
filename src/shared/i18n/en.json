@@ -147,7 +147,10 @@
       "repeatOther": "How often Low, High, predicted, rapid-change and No data alarms repeat while the situation lasts. Urgent low and Urgent high always repeat every {{count}} minutes.",
       "snooze": "Shows a Snooze button on the monitor while an alarm is active, to silence alarms for a few minutes.",
       "snoozeDuration": "How long Snooze silences alarms. If you drop to Urgent low while snoozed, the snooze ends and the alarm goes off."
-    }
+    },
+    "monitorLayout": "Monitor layout",
+    "layoutAutomatic": "Automatic",
+    "layoutCustom": "Custom"
   },
   "sounds": {
     "beep": "Beep",

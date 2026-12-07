@@ -29,6 +29,7 @@ interface Props {
   onStepNightBrightness: (direction: StepDirection) => void;
   onStepDayBrightness: (direction: StepDirection) => void;
   onPickSound: (kind: AlarmSoundKind) => void;
+  onOpenLayoutEditor: () => void;
 }
 
 export function SettingsView({
@@ -48,6 +49,7 @@ export function SettingsView({
   onStepNightBrightness,
   onStepDayBrightness,
   onPickSound,
+  onOpenLayoutEditor,
 }: Props) {
   const { t } = useTranslation();
 
@@ -67,7 +69,7 @@ export function SettingsView({
       >
         <Text style={[styles.title, { color: theme.text }]}>{t("tabs.settings")}</Text>
 
-        <DisplaySection settings={settings} theme={theme} onChange={onChange} />
+        <DisplaySection settings={settings} theme={theme} onChange={onChange} onOpenLayoutEditor={onOpenLayoutEditor} />
         <BrightnessSection
           settings={settings}
           theme={theme}

@@ -42,6 +42,7 @@ export function SettingsContainer() {
       onStepNightBrightness={(direction) => update(stepNightBrightness(settings, direction))}
       onStepDayBrightness={(direction) => update(stepDayBrightness(settings, direction))}
       onPickSound={(kind) => router.push({ pathname: "/sound-picker", params: { kind } })}
+      onOpenLayoutEditor={() => router.push("/monitor-layout")}
     />
   );
 }
