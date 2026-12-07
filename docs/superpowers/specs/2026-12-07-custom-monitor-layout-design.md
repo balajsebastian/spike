@@ -150,8 +150,8 @@ checks.
 
 - Opened from Settings: a new "Monitor layout" row in the Display section, showing
   "Automatic" or "Custom", opens a full-screen route (`/monitor-layout`).
-- The editor shows the monitor in the orientation the phone is in, with the user's last reading
-  if there is one (otherwise a sample reading), the grid dots, and a dashed outline with a
+- The editor shows the monitor in the orientation the phone is in, with a sample reading (call
+  made while planning: live data would mean a second CGM poll from the editor), the grid dots, and a dashed outline with a
   resize handle in the bottom-right corner of each element.
 - Drag an element to move it, drag its handle to resize it. Both snap to the grid while
   dragging, with a light haptic tick per cell.
