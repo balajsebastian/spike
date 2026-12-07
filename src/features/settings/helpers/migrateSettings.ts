@@ -1,6 +1,7 @@
 import { DEFAULT_SETTINGS, TREND_WINDOW_HOURS, type AlarmSound, type Settings } from "../types";
 import { THRESHOLD_STEP } from "../constants";
 import { orderNightThresholds } from "./steppers";
+import { sanitizeGridLayout } from "@/features/monitor/helpers/grid";
 
 type StoredSettings = Partial<Settings> & {
   /** Before 1.1 there was a single sound for every alarm. */
@@ -29,6 +30,13 @@ export function migrateSettings(stored: StoredSettings): Settings {
       noData: legacySound,
     };
   }
+
+  // A layout that no longer fits the rules (another version, a bad save) falls back to automatic.
+  const storedLayout = rest.monitorLayout as Partial<Settings["monitorLayout"]> | undefined;
+  merged.monitorLayout = {
+    portrait: sanitizeGridLayout(storedLayout?.portrait, "portrait"),
+    landscape: sanitizeGridLayout(storedLayout?.landscape, "landscape"),
+  };
 
   if (!TREND_WINDOW_HOURS.includes(merged.trendWindowHours)) merged.trendWindowHours = DEFAULT_SETTINGS.trendWindowHours;
 

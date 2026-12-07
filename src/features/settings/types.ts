@@ -1,3 +1,5 @@
+import type { GridLayout } from "@/features/monitor/helpers/grid";
+
 export type AlarmSound = "beep" | "double-beep" | "arcade" | "siren" | "chime" | "signal";
 
 export const ALARM_SOUNDS: { label: string; value: AlarmSound }[] = [
@@ -70,6 +72,13 @@ export interface Settings {
   nightLowThreshold: number;
   nightHighThreshold: number;
   nightUrgentHighThreshold: number;
+  /** A layout the user arranged per orientation; null keeps the automatic layout. */
+  monitorLayout: MonitorLayoutSetting;
+}
+
+export interface MonitorLayoutSetting {
+  portrait: GridLayout | null;
+  landscape: GridLayout | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -118,6 +127,7 @@ export const DEFAULT_SETTINGS: Settings = {
   nightLowThreshold: 70,
   nightHighThreshold: 180,
   nightUrgentHighThreshold: 250,
+  monitorLayout: { portrait: null, landscape: null },
 };
 
 /**
