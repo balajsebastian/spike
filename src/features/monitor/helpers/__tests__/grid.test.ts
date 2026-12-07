@@ -1,7 +1,12 @@
 import { describe, expect, it } from "@jest/globals";
 
+import { readingWidthEm } from "../layout";
 import {
   defaultGridLayout,
+  gridArea,
+  gridFrames,
+  lineFontForFrame,
+  readingFontForFrame,
   isRectValid,
   moveRect,
   rectsOverlap,
@@ -109,5 +114,59 @@ describe("defaultGridLayout", () => {
   it.each(["portrait", "landscape"] as const)("is valid in %s", (orientation) => {
     const layout = defaultGridLayout(orientation);
     expect(sanitizeGridLayout(layout, orientation)).toEqual(layout);
+  });
+});
+
+describe("gridFrames", () => {
+  it("scales the layout with the area", () => {
+    const frames = gridFrames(defaultGridLayout("portrait"), { x: 0, y: 0, width: 390, height: 700 }, "portrait");
+    expect(frames.reading.x).toBeCloseTo(0);
+    expect(frames.reading.y).toBeCloseTo((2 * 700) / 12);
+    expect(frames.reading.width).toBeCloseTo(390);
+    expect(frames.reading.height).toBeCloseTo((4 * 700) / 12);
+  });
+
+  it("keeps every frame inside a tablet-sized area", () => {
+    const area = { x: 0, y: 0, width: 820, height: 1100 };
+    const frames = gridFrames(defaultGridLayout("portrait"), area, "portrait");
+    for (const frame of Object.values(frames)) {
+      expect(frame.x).toBeGreaterThanOrEqual(0);
+      expect(frame.y).toBeGreaterThanOrEqual(0);
+      expect(frame.x + frame.width).toBeLessThanOrEqual(820 + 1e-6);
+      expect(frame.y + frame.height).toBeLessThanOrEqual(1100 + 1e-6);
+    }
+  });
+
+  it("ends above the snooze and warning bands", () => {
+    const insets = { top: 0, bottom: 0, left: 0, right: 0 };
+    const area = gridArea({ width: 390, height: 844 }, insets, 64, 120);
+    expect(area.height).toBe(844 - 64 - 120);
+    const frames = gridFrames(defaultGridLayout("portrait"), area, "portrait");
+    for (const frame of Object.values(frames)) {
+      expect(frame.y + frame.height).toBeLessThanOrEqual(844 - 64 - 120 + 1e-6);
+    }
+  });
+
+  it("keeps the grid inside the safe area", () => {
+    const area = gridArea({ width: 390, height: 844 }, { top: 47, bottom: 34, left: 0, right: 0 }, 64, 0);
+    expect(area).toEqual({ x: 0, y: 47, width: 390, height: 844 - 47 - 34 - 64 });
+  });
+});
+
+describe("readingFontForFrame", () => {
+  it("fits an mmol/L reading in the frame width", () => {
+    const font = readingFontForFrame({ x: 0, y: 0, width: 240, height: 200 }, "mmol");
+    expect(font * readingWidthEm("mmol") + 40).toBeLessThanOrEqual(240);
+    expect(font).toBeGreaterThan(0);
+  });
+});
+
+describe("lineFontForFrame", () => {
+  it("never goes below the minimum", () => {
+    expect(lineFontForFrame({ x: 0, y: 0, width: 200, height: 10 }, 16)).toBe(16);
+  });
+
+  it("grows with the frame height", () => {
+    expect(lineFontForFrame({ x: 0, y: 0, width: 200, height: 70 }, 16)).toBe(50);
   });
 });

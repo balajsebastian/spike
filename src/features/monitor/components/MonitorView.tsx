@@ -1,5 +1,7 @@
+import { useState, type ReactNode } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
+import { SafeAreaView } from "react-native-safe-area-context";
 import type { GlucoseReading } from "@/shared/types";
 import { FONTS } from "@/shared/fonts";
 import type { Settings, ThemeColors } from "@/features/settings/types";
@@ -9,7 +11,28 @@ import { TrendLine } from "./TrendLine";
 import { SnoozeControl } from "./SnoozeControl";
 import { CredentialsNotice } from "./CredentialsNotice";
 import { Clock } from "./Clock";
-import { CLOCK_HEIGHT } from "../helpers/layout";
+import { CLOCK_HEIGHT, SNOOZE_HEIGHT } from "../helpers/layout";
+import {
+  gridArea,
+  gridFrames,
+  lineFontForFrame,
+  readingFontForFrame,
+  type Frame,
+  type GridLayout,
+  type Orientation,
+} from "../helpers/grid";
+
+/** A layout the user arranged for the orientation the phone is in. */
+export interface CustomMonitorLayout {
+  layout: GridLayout;
+  orientation: Orientation;
+}
+
+const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
+
+const STATUS_MIN_FONT = 16;
+const CLOCK_MIN_FONT = 12;
+const TREND_INSET = 16;
 
 interface Props {
   display: ReadingDisplay;
@@ -37,6 +60,8 @@ interface Props {
   onSnooze: () => void;
   onCancelSnooze: () => void;
   onLoginAgain: () => void;
+  /** Null keeps the automatic layout. */
+  custom: CustomMonitorLayout | null;
 }
 
 export function MonitorView({
@@ -60,7 +85,135 @@ export function MonitorView({
   onSnooze,
   onCancelSnooze,
   onLoginAgain,
+  custom,
 }: Props) {
+  // Measured, because warnings come and go and wrap to different heights.
+  const [warningBand, setWarningBand] = useState(0);
+  // The space inside this screen's own safe area: on iOS that excludes the floating tab bar too,
+  // which the window size and the root insets don't know about.
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
+
+  const snoozeControl = snooze && (
+    <SnoozeControl
+      snoozedMinutesLeft={snooze.minutesLeft}
+      canSnooze={snooze.canSnooze}
+      snoozeMinutes={settings.snoozeMinutes}
+      theme={theme}
+      onSnooze={onSnooze}
+      onCancelSnooze={onCancelSnooze}
+    />
+  );
+
+  const warnings = (
+    <>
+      {error && !credentialsRejected && <Text style={[styles.error, { color: theme.low }]}>{error}</Text>}
+
+      {volumeWarning && (
+        <Text style={[styles.volumeWarning, { color: theme.high }]} allowFontScaling={false}>
+          {volumeWarning}
+        </Text>
+      )}
+
+      {credentialsRejected && (
+        <CredentialsNotice reason={credentialsRejected} theme={theme} onLoginAgain={onLoginAgain} />
+      )}
+    </>
+  );
+
+  // Dims everything, light theme included; touches go through to the snooze button underneath.
+  const overlay = nightDim > 0 && <View pointerEvents="none" style={[styles.nightOverlay, { opacity: nightDim }]} />;
+
+  if (custom) {
+    const snoozeBand = snooze ? SNOOZE_HEIGHT : 0;
+    const area = gridArea(box ?? { width: 0, height: 0 }, NO_INSETS, snoozeBand, warningBand);
+    const frames = gridFrames(custom.layout, area, custom.orientation);
+    const statusFont = lineFontForFrame(frames.status, STATUS_MIN_FONT);
+
+    return (
+      <View style={[styles.fill, { backgroundColor: theme.background }]}>
+        <StatusBar hidden />
+
+        <SafeAreaView style={styles.fill}>
+          <View
+            style={styles.fill}
+            onLayout={(event) => {
+              const { width, height } = event.nativeEvent.layout;
+              setBox({ width, height });
+            }}
+          >
+            {box && (
+              <>
+                <Placed frame={frames.reading}>
+                  <GlucoseDisplay
+                    value={display.value}
+                    trendArrow={display.trendArrow}
+                    delta={delta}
+                    color={display.color}
+                    fontSize={readingFontForFrame(frames.reading, settings.unit)}
+                    opacity={blinkOpacity}
+                  />
+                </Placed>
+
+                <Placed frame={frames.status}>
+                  <Text
+                    style={[
+                      styles.placedStatus,
+                      {
+                        fontSize: statusFont,
+                        lineHeight: Math.round(statusFont * 1.3),
+                        color: status.color ?? theme.textTertiary,
+                      },
+                    ]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={STATUS_MIN_FONT / statusFont}
+                    allowFontScaling={false}
+                  >
+                    {status.text}
+                  </Text>
+                </Placed>
+
+                {/* Turned off in Settings: not drawn, and its cells stay empty so nothing else moves. */}
+                {clockTop !== null && (
+                  <Placed frame={frames.clock}>
+                    <Clock fontSize={lineFontForFrame(frames.clock, CLOCK_MIN_FONT)} theme={theme} />
+                  </Placed>
+                )}
+
+                {trend && (
+                  <Placed frame={frames.trend}>
+                    <TrendLine
+                      readings={trend.readings}
+                      windowMinutes={trend.windowMinutes}
+                      width={Math.max(0, frames.trend.width - 2 * TREND_INSET)}
+                      height={Math.max(0, frames.trend.height - TREND_INSET)}
+                      now={now}
+                      settings={settings}
+                      theme={theme}
+                    />
+                  </Placed>
+                )}
+              </>
+            )}
+
+            <View style={styles.bottomBands}>
+              {/* Warnings get a band of their own above Snooze; the grid shrinks while one shows. */}
+              <View
+                style={styles.warningBand}
+                onLayout={(event) => setWarningBand(Math.ceil(event.nativeEvent.layout.height))}
+              >
+                {warnings}
+              </View>
+              {snoozeControl && <View style={styles.snoozeBand}>{snoozeControl}</View>}
+            </View>
+          </View>
+        </SafeAreaView>
+
+        {overlay}
+      </View>
+    );
+  }
+
   return (
     <View
       style={[
@@ -95,36 +248,56 @@ export function MonitorView({
         )}
       </View>
 
-      {snooze && (
-        <SnoozeControl
-          snoozedMinutesLeft={snooze.minutesLeft}
-          canSnooze={snooze.canSnooze}
-          snoozeMinutes={settings.snoozeMinutes}
-          theme={theme}
-          onSnooze={onSnooze}
-          onCancelSnooze={onCancelSnooze}
-        />
-      )}
+      {snoozeControl}
 
-      {error && !credentialsRejected && <Text style={[styles.error, { color: theme.low }]}>{error}</Text>}
+      {warnings}
 
-      {volumeWarning && (
-        <Text style={[styles.volumeWarning, { color: theme.high }]} allowFontScaling={false}>
-          {volumeWarning}
-        </Text>
-      )}
+      {overlay}
+    </View>
+  );
+}
 
-      {credentialsRejected && (
-        <CredentialsNotice reason={credentialsRejected} theme={theme} onLoginAgain={onLoginAgain} />
-      )}
-
-      {/* Dims everything, light theme included; touches go through to the snooze button underneath. */}
-      {nightDim > 0 && <View pointerEvents="none" style={[styles.nightOverlay, { opacity: nightDim }]} />}
+/** Centers an element in its cells. */
+function Placed({ frame, children }: { frame: Frame; children: ReactNode }) {
+  return (
+    <View
+      style={[styles.placed, { left: frame.x, top: frame.y, width: frame.width, height: frame.height }]}
+      pointerEvents="box-none"
+    >
+      {children}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  fill: {
+    flex: 1,
+  },
+  placed: {
+    position: "absolute",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  placedStatus: {
+    fontFamily: FONTS.mono,
+    paddingHorizontal: 12,
+  },
+  bottomBands: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: "center",
+  },
+  warningBand: {
+    alignSelf: "stretch",
+    alignItems: "center",
+  },
+  snoozeBand: {
+    height: SNOOZE_HEIGHT,
+    justifyContent: "flex-end",
+    paddingBottom: 8,
+  },
   container: {
     flex: 1,
     alignItems: "center",

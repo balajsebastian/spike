@@ -1,8 +1,8 @@
-const MAX_READING_FONT = 180;
+export const MAX_READING_FONT = 180;
 const MIN_READING_FONT = 72;
-const LINE_HEIGHT_RATIO = 1.25;
+export const LINE_HEIGHT_RATIO = 1.25;
 const STATUS_HEIGHT = 48;
-const SNOOZE_HEIGHT = 64;
+export const SNOOZE_HEIGHT = 64;
 /** Space kept free at the top for the clock. */
 export const CLOCK_HEIGHT = 64;
 const VERTICAL_PADDING = 40;
@@ -16,9 +16,9 @@ const SPLIT_TREND_MAX_HEIGHT = 160;
 const DIGIT_EM = 0.6;
 const DECIMAL_POINT_EM = 0.25;
 const ARROW_EM = 0.6 + 0.05;
-const READING_SIDE_PADDING = 40;
+export const READING_SIDE_PADDING = 40;
 
-function readingWidthEm(unit: "mgdl" | "mmol"): number {
+export function readingWidthEm(unit: "mgdl" | "mmol"): number {
   return 3 * DIGIT_EM + (unit === "mmol" ? DECIMAL_POINT_EM : 0) + ARROW_EM;
 }
 

@@ -92,6 +92,9 @@ export function MonitorContainer({ credentials }: Props) {
     unit: settings.unit,
   });
 
+  const orientation = screenWidth > screenHeight ? "landscape" : "portrait";
+  const customLayout = settings.monitorLayout[orientation];
+
   return (
     <MonitorView
       display={display}
@@ -114,6 +117,7 @@ export function MonitorContainer({ credentials }: Props) {
       onSnooze={() => snooze(settings.snoozeMinutes)}
       onCancelSnooze={cancelSnooze}
       onLoginAgain={logout}
+      custom={customLayout && { layout: customLayout, orientation }}
     />
   );
 }

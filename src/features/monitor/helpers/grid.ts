@@ -1,3 +1,5 @@
+import { LINE_HEIGHT_RATIO, MAX_READING_FONT, READING_SIDE_PADDING, readingWidthEm } from "./layout";
+
 export type Orientation = "portrait" | "landscape";
 
 export type ElementId = "reading" | "status" | "trend" | "clock";
@@ -149,4 +151,52 @@ export function defaultGridLayout(orientation: Orientation): GridLayout {
       clock: { ...elements.clock },
     },
   };
+}
+
+/** A rectangle on screen, in points. */
+export interface Frame {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** The space the grid covers: the safe area minus the Snooze band and, while one shows, the warnings band. */
+export function gridArea(
+  screen: { width: number; height: number },
+  insets: { top: number; bottom: number; left: number; right: number },
+  snoozeBand: number,
+  warningBand: number,
+): Frame {
+  return {
+    x: insets.left,
+    y: insets.top,
+    width: Math.max(0, screen.width - insets.left - insets.right),
+    height: Math.max(0, screen.height - insets.top - insets.bottom - snoozeBand - warningBand),
+  };
+}
+
+/** Each element's rectangle in points, from its cells. */
+export function gridFrames(layout: GridLayout, area: Frame, orientation: Orientation): Record<ElementId, Frame> {
+  const { cols, rows } = GRID[orientation];
+  const cellWidth = area.width / cols;
+  const cellHeight = area.height / rows;
+  const frames = {} as Record<ElementId, Frame>;
+  for (const id of ELEMENT_IDS) {
+    const { col, row, w, h } = layout.elements[id];
+    frames[id] = { x: area.x + col * cellWidth, y: area.y + row * cellHeight, width: w * cellWidth, height: h * cellHeight };
+  }
+  return frames;
+}
+
+/** The largest reading (number and arrow column) that fits the frame, capped like the automatic layout. */
+export function readingFontForFrame(frame: Frame, unit: "mgdl" | "mmol"): number {
+  const byWidth = (frame.width - READING_SIDE_PADDING) / readingWidthEm(unit);
+  const byHeight = frame.height / LINE_HEIGHT_RATIO;
+  return Math.max(0, Math.floor(Math.min(MAX_READING_FONT, byWidth, byHeight)));
+}
+
+/** One line of text filling the frame's height, never below `min`. */
+export function lineFontForFrame(frame: Frame, min: number): number {
+  return Math.max(min, Math.floor(frame.height / 1.4));
 }

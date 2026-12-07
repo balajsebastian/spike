@@ -12,8 +12,9 @@ interface Props {
   /** Shrinks on short screens (landscape) so everything below stays visible. */
   fontSize: number;
   opacity: Animated.Value;
-  status: string;
-  statusColor: string;
+  /** Left out when a custom layout places the status on its own. */
+  status?: string;
+  statusColor?: string;
 }
 
 // The arrow keeps its proportion to the number.
@@ -39,7 +40,7 @@ function DeltaText({ delta, color, fontSize, hidden }: { delta: string; color: s
   );
 }
 
-/** The big number + trend arrow, and "x min ago" / stale status under it. */
+/** The big number + trend arrow, and "x min ago" / stale status under it (unless it's placed on its own). */
 export function GlucoseDisplay({ value, trendArrow, delta, color, fontSize, opacity, status, statusColor }: Props) {
   const arrowSize = fontSize * TREND_ARROW_RATIO;
   const deltaSize = fontSize * DELTA_RATIO;
@@ -64,9 +65,11 @@ export function GlucoseDisplay({ value, trendArrow, delta, color, fontSize, opac
           </View>
         )}
       </Animated.View>
-      <Text style={[styles.status, { color: statusColor }]} allowFontScaling={false}>
-        {status}
-      </Text>
+      {status !== undefined && (
+        <Text style={[styles.status, { color: statusColor }]} allowFontScaling={false}>
+          {status}
+        </Text>
+      )}
     </>
   );
 }
