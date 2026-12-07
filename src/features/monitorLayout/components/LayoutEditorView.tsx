@@ -109,7 +109,7 @@ export function LayoutEditorView({
         </Text>
       );
     },
-    clock: (frame) => <Clock fontSize={lineFontForFrame(frame, 12)} theme={theme} />,
+    clock: (frame) => <Clock fitTo={frame} theme={theme} />,
     trend: (frame) => (
       <TrendLine
         readings={sampleHistory(now)}

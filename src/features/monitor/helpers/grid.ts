@@ -200,3 +200,21 @@ export function readingFontForFrame(frame: Frame, unit: "mgdl" | "mmol"): number
 export function lineFontForFrame(frame: Frame, min: number): number {
   return Math.max(min, Math.floor(frame.height / 1.4));
 }
+
+/** Warnings never take more than this share of the screen, so the reading stays readable while one shows. */
+const WARNING_BAND_SHARE = 0.3;
+
+export function warningBandLimit(screenHeight: number): number {
+  return Math.floor(screenHeight * WARNING_BAND_SHARE);
+}
+
+// Geist Mono advance width, in em.
+const MONO_CHAR_EM = 0.6;
+const CLOCK_SIDE_PADDING = 16;
+const CLOCK_MIN_FONT = 12;
+
+/** The clock fills its frame's height, but shrinks so the whole time ("12:34 AM") fits the width. */
+export function clockFontForFrame(frame: Frame, text: string): number {
+  const byWidth = Math.floor((frame.width - CLOCK_SIDE_PADDING) / (Math.max(1, text.length) * MONO_CHAR_EM));
+  return Math.max(CLOCK_MIN_FONT, Math.min(lineFontForFrame(frame, CLOCK_MIN_FONT), byWidth));
+}

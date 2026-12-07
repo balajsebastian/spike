@@ -17,6 +17,7 @@ import {
   gridFrames,
   lineFontForFrame,
   readingFontForFrame,
+  warningBandLimit,
   type Frame,
   type GridLayout,
   type Orientation,
@@ -31,7 +32,6 @@ export interface CustomMonitorLayout {
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
 const STATUS_MIN_FONT = 16;
-const CLOCK_MIN_FONT = 12;
 const TREND_INSET = 16;
 
 interface Props {
@@ -125,7 +125,9 @@ export function MonitorView({
 
   if (custom) {
     const snoozeBand = snooze ? SNOOZE_HEIGHT : 0;
-    const area = gridArea(box ?? { width: 0, height: 0 }, NO_INSETS, snoozeBand, warningBand);
+    // A long error can't push the reading off: the band stops growing at its limit and clips.
+    const bandLimit = warningBandLimit(box?.height ?? 0);
+    const area = gridArea(box ?? { width: 0, height: 0 }, NO_INSETS, snoozeBand, Math.min(warningBand, bandLimit));
     const frames = gridFrames(custom.layout, area, custom.orientation);
     const statusFont = lineFontForFrame(frames.status, STATUS_MIN_FONT);
 
@@ -176,7 +178,7 @@ export function MonitorView({
                 {/* Turned off in Settings: not drawn, and its cells stay empty so nothing else moves. */}
                 {clockTop !== null && (
                   <Placed frame={frames.clock}>
-                    <Clock fontSize={lineFontForFrame(frames.clock, CLOCK_MIN_FONT)} theme={theme} />
+                    <Clock fitTo={frames.clock} theme={theme} />
                   </Placed>
                 )}
 
@@ -199,7 +201,7 @@ export function MonitorView({
             <View style={styles.bottomBands}>
               {/* Warnings get a band of their own above Snooze; the grid shrinks while one shows. */}
               <View
-                style={styles.warningBand}
+                style={[styles.warningBand, { maxHeight: bandLimit }]}
                 onLayout={(event) => setWarningBand(Math.ceil(event.nativeEvent.layout.height))}
               >
                 {warnings}
@@ -292,6 +294,7 @@ const styles = StyleSheet.create({
   warningBand: {
     alignSelf: "stretch",
     alignItems: "center",
+    overflow: "hidden",
   },
   snoozeBand: {
     height: SNOOZE_HEIGHT,

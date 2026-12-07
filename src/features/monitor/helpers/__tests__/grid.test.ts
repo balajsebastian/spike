@@ -2,7 +2,9 @@ import { describe, expect, it } from "@jest/globals";
 
 import { readingWidthEm } from "../layout";
 import {
+  clockFontForFrame,
   defaultGridLayout,
+  warningBandLimit,
   gridArea,
   gridFrames,
   lineFontForFrame,
@@ -168,5 +170,28 @@ describe("lineFontForFrame", () => {
 
   it("grows with the frame height", () => {
     expect(lineFontForFrame({ x: 0, y: 0, width: 200, height: 70 }, 16)).toBe(50);
+  });
+});
+
+describe("warnings band", () => {
+  it("keeps the reading readable when the warnings are very tall", () => {
+    // A small phone on the nightstand, with a long error and the volume warning showing.
+    const screen = { width: 667, height: 375 };
+    const band = Math.min(1000, warningBandLimit(screen.height));
+    const area = gridArea(screen, { top: 0, bottom: 0, left: 0, right: 0 }, 64, band);
+    const frames = gridFrames(defaultGridLayout("landscape"), area, "landscape");
+    expect(readingFontForFrame(frames.reading, "mmol")).toBeGreaterThanOrEqual(48);
+  });
+});
+
+describe("clockFontForFrame", () => {
+  it("fits a 12-hour time in a clock at its minimum width", () => {
+    const frame = { x: 0, y: 0, width: 125, height: 44 };
+    const font = clockFontForFrame(frame, "12:34 AM");
+    expect(font * 8 * 0.6).toBeLessThanOrEqual(125);
+  });
+
+  it("follows the height when the width is ample", () => {
+    expect(clockFontForFrame({ x: 0, y: 0, width: 400, height: 70 }, "12:34")).toBe(50);
   });
 });
