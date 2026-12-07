@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { Stack, ErrorBoundary as ExpoErrorBoundary } from "expo-router";
 import { useKeepAwake } from "expo-keep-awake";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SettingsProvider, useSettingsContext } from "@/features/settings/SettingsContext";
 import { AuthProvider, useAuth } from "@/features/auth/AuthContext";
 import { OnboardingProvider, useOnboarding } from "@/features/onboarding/OnboardingContext";
@@ -67,12 +68,19 @@ function AppStack() {
             contentStyle: { backgroundColor: theme.surface },
           }}
         />
+        <Stack.Screen
+          name="monitor-layout"
+          options={{ presentation: "fullScreenModal", animation: "default", contentStyle: { backgroundColor: theme.background } }}
+        />
       </Stack.Protected>
     </Stack>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   loading: {
     flex: 1,
     alignItems: "center",
@@ -98,14 +106,16 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <SettingsProvider>
-      <AuthProvider>
-        <OnboardingProvider>
-          {/* Spike must stay on screen to keep checking glucose, so the screen never sleeps while it is open. */}
-          <KeepAwake />
-          <AppStack />
-        </OnboardingProvider>
-      </AuthProvider>
-    </SettingsProvider>
+    <GestureHandlerRootView style={styles.root}>
+      <SettingsProvider>
+        <AuthProvider>
+          <OnboardingProvider>
+            {/* Spike must stay on screen to keep checking glucose, so the screen never sleeps while it is open. */}
+            <KeepAwake />
+            <AppStack />
+          </OnboardingProvider>
+        </AuthProvider>
+      </SettingsProvider>
+    </GestureHandlerRootView>
   );
 }

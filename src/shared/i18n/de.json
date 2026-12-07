@@ -181,5 +181,12 @@
         "body": "Aktiviere Farbige Werte in den Einstellungen, um Wert und Verlauf grün zu sehen, solange du im Zielbereich bist."
       }
     }
+  },
+  "layoutEditor": {
+    "reset": "Zurücksetzen",
+    "rotateHint": "Drehe dein Telefon, um die andere Ausrichtung zu bearbeiten",
+    "warningsHint": "Warnungen erscheinen über Stummschalten und verkleinern das Layout, solange sie angezeigt werden",
+    "dragHint": "Ziehen zum Verschieben, Ecke ziehen zum Ändern der Größe",
+    "offInSettings": "In Einstellungen aus"
   }
 }

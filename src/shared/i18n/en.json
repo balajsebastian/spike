@@ -181,5 +181,12 @@
         "body": "Turn on Colored values in Settings to see your number and trend line in green while you're in range."
       }
     }
+  },
+  "layoutEditor": {
+    "reset": "Reset",
+    "rotateHint": "Rotate your phone to edit the other orientation",
+    "warningsHint": "Warnings appear above Snooze and make the layout smaller while they show",
+    "dragHint": "Drag to move, drag the corner to resize",
+    "offInSettings": "Off in Settings"
   }
 }

@@ -181,5 +181,12 @@
         "body": "Attiva Valori colorati nelle Impostazioni per vedere il valore e la linea di tendenza in verde finché sei nell'intervallo."
       }
     }
+  },
+  "layoutEditor": {
+    "reset": "Ripristina",
+    "rotateHint": "Ruota il telefono per modificare l’altro orientamento",
+    "warningsHint": "Gli avvisi compaiono sopra Posponi e rimpiccioliscono il layout finché sono visibili",
+    "dragHint": "Trascina per spostare, trascina l’angolo per ridimensionare",
+    "offInSettings": "Disattivato in Impostazioni"
   }
 }

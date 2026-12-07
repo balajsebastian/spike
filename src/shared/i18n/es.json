@@ -181,5 +181,12 @@
         "body": "Activa Valores en color en Ajustes para ver el número y la línea de tendencia en verde mientras estás en rango."
       }
     }
+  },
+  "layoutEditor": {
+    "reset": "Restablecer",
+    "rotateHint": "Gira el teléfono para editar la otra orientación",
+    "warningsHint": "Los avisos aparecen sobre Posponer y reducen el diseño mientras se muestran",
+    "dragHint": "Arrastra para mover, arrastra la esquina para cambiar el tamaño",
+    "offInSettings": "Desactivado en Ajustes"
   }
 }

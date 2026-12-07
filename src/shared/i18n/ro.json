@@ -181,5 +181,12 @@
         "body": "Pornește Valori colorate din Setări ca să vezi cifra și graficul în verde cât timp ești în interval."
       }
     }
+  },
+  "layoutEditor": {
+    "reset": "Resetează",
+    "rotateHint": "Rotește telefonul ca să editezi cealaltă orientare",
+    "warningsHint": "Avertismentele apar deasupra butonului Amânare și micșorează aranjamentul cât timp sunt afișate",
+    "dragHint": "Trage ca să muți, trage colțul ca să redimensionezi",
+    "offInSettings": "Oprit în Setări"
   }
 }

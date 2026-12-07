@@ -181,5 +181,12 @@
         "body": "Activez Valeurs en couleur dans les Réglages pour voir la valeur et la courbe en vert tant que vous êtes dans la cible."
       }
     }
+  },
+  "layoutEditor": {
+    "reset": "Réinitialiser",
+    "rotateHint": "Tournez le téléphone pour modifier l’autre orientation",
+    "warningsHint": "Les avertissements s’affichent au-dessus de Pause et réduisent la disposition tant qu’ils sont visibles",
+    "dragHint": "Faites glisser pour déplacer, tirez le coin pour redimensionner",
+    "offInSettings": "Désactivé dans Réglages"
   }
 }
