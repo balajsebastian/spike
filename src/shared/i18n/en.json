@@ -184,7 +184,6 @@
     "reset": "Reset",
     "rotateHint": "Rotate your phone to edit the other orientation",
     "warningsHint": "Warnings appear above Snooze and make the layout smaller while they show",
-    "dragHint": "Drag to move, drag the corner to resize",
-    "offInSettings": "Off in Settings"
+    "dragHint": "Drag to move, drag the corner to resize"
   }
 }

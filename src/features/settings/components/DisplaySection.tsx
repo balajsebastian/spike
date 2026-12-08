@@ -6,6 +6,7 @@ import { Section } from "./Section";
 import { Toggle } from "./Toggle";
 import { Row } from "./Row";
 import { Segmented } from "./Segmented";
+import { hiddenElements, layoutForMonitor } from "@/features/monitor/helpers/grid";
 import { NavRow } from "./NavRow";
 
 interface Props {
@@ -19,7 +20,8 @@ export function DisplaySection({ settings, theme, onChange, onOpenLayoutEditor }
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
   // The editor edits the orientation the phone is in, so the row shows that one.
-  const layout = settings.monitorLayout[width > height ? "landscape" : "portrait"];
+  const orientation = width > height ? "landscape" : "portrait";
+  const layout = layoutForMonitor(settings.monitorLayout[orientation], orientation, hiddenElements(settings));
 
   return (
     <Section title={t("settings.sections.display")} theme={theme}>

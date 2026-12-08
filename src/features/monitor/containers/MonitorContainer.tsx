@@ -18,6 +18,7 @@ import { getStatusText } from "../helpers/status";
 import { formatDelta, getDelta } from "../helpers/delta";
 import { getReadingDisplay, snoozeMinutesLeft } from "../helpers/display";
 import { getMonitorLayout } from "../helpers/layout";
+import { hiddenElements, layoutForMonitor } from "../helpers/grid";
 import {
   getScreenBrightness,
   isAlarmRinging,
@@ -93,7 +94,7 @@ export function MonitorContainer({ credentials }: Props) {
   });
 
   const orientation = screenWidth > screenHeight ? "landscape" : "portrait";
-  const customLayout = settings.monitorLayout[orientation];
+  const customLayout = layoutForMonitor(settings.monitorLayout[orientation], orientation, hiddenElements(settings));
 
   return (
     <MonitorView

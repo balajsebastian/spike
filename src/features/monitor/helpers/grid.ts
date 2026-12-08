@@ -55,15 +55,41 @@ export function isRectValid(rect: CellRect, id: ElementId, orientation: Orientat
   return rect.col + rect.w <= cols && rect.row + rect.h <= rows;
 }
 
-function isLayoutValid(layout: GridLayout, orientation: Orientation): boolean {
+/** The clock and trend line can be turned off in Settings; the reading and status always show. */
+export const OPTIONAL_IDS: readonly ElementId[] = ["clock", "trend"];
+
+/** The elements turned off in Settings. */
+export function hiddenElements(settings: { showClock: boolean; showTrendLine: boolean }): ElementId[] {
+  const hidden: ElementId[] = [];
+  if (!settings.showClock) hidden.push("clock");
+  if (!settings.showTrendLine) hidden.push("trend");
+  return hidden;
+}
+
+/** Every rect on the grid, and no two shown elements overlapping. `hidden` elements may overlap anything. */
+function isLayoutValid(layout: GridLayout, orientation: Orientation, hidden: readonly ElementId[]): boolean {
   for (let i = 0; i < ELEMENT_IDS.length; i++) {
     const id = ELEMENT_IDS[i];
     if (!isRectValid(layout.elements[id], id, orientation)) return false;
+    if (hidden.includes(id)) continue;
     for (let j = i + 1; j < ELEMENT_IDS.length; j++) {
-      if (rectsOverlap(layout.elements[id], layout.elements[ELEMENT_IDS[j]])) return false;
+      const other = ELEMENT_IDS[j];
+      if (!hidden.includes(other) && rectsOverlap(layout.elements[id], layout.elements[other])) return false;
     }
   }
   return true;
+}
+
+/**
+ * The saved layout to draw with the current Settings, or null for the automatic one. An element turned
+ * back on may now sit on another one: then the automatic layout shows until the layout is edited.
+ */
+export function layoutForMonitor(
+  layout: GridLayout | null,
+  orientation: Orientation,
+  hidden: readonly ElementId[],
+): GridLayout | null {
+  return layout && isLayoutValid(layout, orientation, hidden) ? layout : null;
 }
 
 function toRect(value: unknown): CellRect | null {
@@ -85,15 +111,57 @@ export function sanitizeGridLayout(value: unknown, orientation: Orientation): Gr
     rects[id] = rect;
   }
   const layout: GridLayout = { version: 1, elements: rects };
-  return isLayoutValid(layout, orientation) ? layout : null;
+  // Stored layouts may have an element that was off when they were saved sitting under another one.
+  return isLayoutValid(layout, orientation, OPTIONAL_IDS) ? layout : null;
 }
 
-function withRect(layout: GridLayout, id: ElementId, rect: CellRect, orientation: Orientation): GridLayout | null {
-  if (!isRectValid(rect, id, orientation)) return null;
-  for (const other of ELEMENT_IDS) {
-    if (other !== id && rectsOverlap(rect, layout.elements[other])) return null;
+function overlapsAny(rect: CellRect, id: ElementId, elements: Record<ElementId, CellRect>, ignore: readonly ElementId[]): boolean {
+  return ELEMENT_IDS.some((other) => other !== id && !ignore.includes(other) && rectsOverlap(rect, elements[other]));
+}
+
+/** A free place for a hidden element: where it is, else the first spot that fits its size, else its minimum size. */
+function placeHidden(
+  elements: Record<ElementId, CellRect>,
+  id: ElementId,
+  ignore: readonly ElementId[],
+  orientation: Orientation,
+): CellRect | null {
+  const current = elements[id];
+  if (!overlapsAny(current, id, elements, ignore)) return current;
+  const { cols, rows } = GRID[orientation];
+  const min = MIN_SIZE[orientation][id];
+  for (const size of [{ w: current.w, h: current.h }, min]) {
+    for (let row = 0; row + size.h <= rows; row++) {
+      for (let col = 0; col + size.w <= cols; col++) {
+        const rect = { col, row, ...size };
+        if (!overlapsAny(rect, id, elements, ignore)) return rect;
+      }
+    }
   }
-  return { version: 1, elements: { ...layout.elements, [id]: rect } };
+  return null;
+}
+
+/**
+ * The layout with one rect changed, or null when not allowed. `hidden` elements are off in Settings: they
+ * never block the change. Each is moved to a free spot if one is left, so it shows when turned back on.
+ */
+function withRect(
+  layout: GridLayout,
+  id: ElementId,
+  rect: CellRect,
+  orientation: Orientation,
+  hidden: readonly ElementId[],
+): GridLayout | null {
+  if (!isRectValid(rect, id, orientation)) return null;
+  const elements = { ...layout.elements, [id]: rect };
+  if (overlapsAny(rect, id, elements, hidden)) return null;
+  // Each hidden element ignores the ones not placed yet.
+  for (let i = 0; i < hidden.length; i++) {
+    const other = hidden[i];
+    if (other === id) continue;
+    elements[other] = placeHidden(elements, other, hidden.slice(i + 1), orientation) ?? elements[other];
+  }
+  return { version: 1, elements };
 }
 
 /** The layout with one element moved, or null when the move is not allowed. */
@@ -103,8 +171,9 @@ export function moveRect(
   col: number,
   row: number,
   orientation: Orientation,
+  hidden: readonly ElementId[] = [],
 ): GridLayout | null {
-  return withRect(layout, id, { ...layout.elements[id], col, row }, orientation);
+  return withRect(layout, id, { ...layout.elements[id], col, row }, orientation, hidden);
 }
 
 /** The layout with one element resized from its top-left corner, or null when not allowed. */
@@ -114,8 +183,9 @@ export function resizeRect(
   w: number,
   h: number,
   orientation: Orientation,
+  hidden: readonly ElementId[] = [],
 ): GridLayout | null {
-  return withRect(layout, id, { ...layout.elements[id], w, h }, orientation);
+  return withRect(layout, id, { ...layout.elements[id], w, h }, orientation, hidden);
 }
 
 const DEFAULT_LAYOUT: Record<Orientation, GridLayout> = {

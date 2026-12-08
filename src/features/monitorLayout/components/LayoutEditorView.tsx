@@ -34,6 +34,8 @@ const STILL = new Animated.Value(1);
 
 interface Props {
   layout: GridLayout;
+  /** Off in Settings: not shown, and they never block a move. */
+  hidden: readonly ElementId[];
   orientation: Orientation;
   settings: Settings;
   theme: ThemeColors;
@@ -64,6 +66,7 @@ function BarButton({ label, onPress, primary, theme }: { label: string; onPress:
 /** The monitor as a grid of cells with a sample reading, where each element can be moved and resized. */
 export function LayoutEditorView({
   layout,
+  hidden,
   orientation,
   settings,
   theme,
@@ -123,13 +126,6 @@ export function LayoutEditorView({
     ),
   };
 
-  const hidden: Record<ElementId, boolean> = {
-    reading: false,
-    status: false,
-    clock: !settings.showClock,
-    trend: !settings.showTrendLine,
-  };
-
   return (
     <View style={[styles.fill, { backgroundColor: theme.background }]}>
       <StatusBar hidden />
@@ -173,7 +169,7 @@ export function LayoutEditorView({
                 />
               ))}
 
-              {ELEMENT_IDS.map((id) => (
+              {ELEMENT_IDS.filter((id) => !hidden.includes(id)).map((id) => (
                 <EditableElement
                   key={id}
                   id={id}
@@ -181,8 +177,6 @@ export function LayoutEditorView({
                   area={area}
                   cell={cell}
                   orientation={orientation}
-                  dimmed={hidden[id]}
-                  offLabel={t("layoutEditor.offInSettings")}
                   theme={theme}
                   onMove={onMove}
                   onResize={onResize}

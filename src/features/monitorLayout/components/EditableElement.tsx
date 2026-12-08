@@ -1,16 +1,14 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
 import type { ThemeColors } from "@/features/settings/types";
-import { FONTS } from "@/shared/fonts";
 import type { CellRect, ElementId, Frame, Orientation } from "@/features/monitor/helpers/grid";
 import { snapMove, snapResize } from "../helpers/snap";
 
 const HANDLE_SIZE = 24;
 /** Extra reach around the small handle, so it's easy to grab. */
 const HANDLE_HIT_SLOP = 12;
-const DIMMED_OPACITY = 0.25;
 
 interface Props {
   id: ElementId;
@@ -18,9 +16,6 @@ interface Props {
   area: Frame;
   cell: { width: number; height: number };
   orientation: Orientation;
-  /** Turned off in Settings: still owns its cells and can be moved, but drawn faded. */
-  dimmed: boolean;
-  offLabel: string;
   theme: ThemeColors;
   /** Returns false when the change is refused (overlap or off the grid). */
   onMove: (id: ElementId, col: number, row: number) => boolean;
@@ -39,8 +34,6 @@ export function EditableElement({
   area,
   cell,
   orientation,
-  dimmed,
-  offLabel,
   theme,
   onMove,
   onResize,
@@ -120,20 +113,9 @@ export function EditableElement({
           ]}
           accessibilityRole="adjustable"
         >
-          <View style={[styles.content, dimmed && { opacity: DIMMED_OPACITY }]} pointerEvents="none">
+          <View style={styles.content} pointerEvents="none">
             {children}
           </View>
-          {dimmed && (
-            <View style={styles.offLabelWrap} pointerEvents="none">
-              <Text
-                style={[styles.offLabel, { color: theme.textSecondary, backgroundColor: theme.raised }]}
-                numberOfLines={1}
-                allowFontScaling={false}
-              >
-                {offLabel}
-              </Text>
-            </View>
-          )}
         </View>
       </GestureDetector>
 
@@ -168,20 +150,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-  },
-  offLabelWrap: {
-    ...StyleSheet.absoluteFill,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  offLabel: {
-    fontFamily: FONTS.mono,
-    fontSize: 12,
-    lineHeight: 16,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-    overflow: "hidden",
   },
   handle: {
     position: "absolute",

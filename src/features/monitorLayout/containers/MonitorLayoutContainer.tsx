@@ -5,6 +5,8 @@ import { useSettingsContext } from "@/features/settings/SettingsContext";
 import { useNow } from "@/features/monitor/hooks/useNow";
 import {
   defaultGridLayout,
+  hiddenElements,
+  layoutForMonitor,
   moveRect,
   resizeRect,
   type ElementId,
@@ -25,13 +27,15 @@ export function MonitorLayoutContainer() {
 function OrientationEditor({ orientation }: { orientation: Orientation }) {
   const { settings, theme, update } = useSettingsContext();
   const now = useNow(CLOCK_TICK_MS);
-  const saved = settings.monitorLayout[orientation];
+  const hidden = hiddenElements(settings);
+  // A layout where an element turned back on sits on another one shows as automatic, so the editor starts there too.
+  const saved = layoutForMonitor(settings.monitorLayout[orientation], orientation, hidden);
   // Starts from what the user sees on the monitor: their layout, or the automatic one in cells.
   const [layout, setLayout] = useState(() => saved ?? defaultGridLayout(orientation));
   const [isAutomatic, setIsAutomatic] = useState(saved === null);
 
   function onMove(id: ElementId, col: number, row: number): boolean {
-    const next = moveRect(layout, id, col, row, orientation);
+    const next = moveRect(layout, id, col, row, orientation, hidden);
     if (!next) return false;
     setLayout(next);
     setIsAutomatic(false);
@@ -39,7 +43,7 @@ function OrientationEditor({ orientation }: { orientation: Orientation }) {
   }
 
   function onResize(id: ElementId, w: number, h: number): boolean {
-    const next = resizeRect(layout, id, w, h, orientation);
+    const next = resizeRect(layout, id, w, h, orientation, hidden);
     if (!next) return false;
     setLayout(next);
     setIsAutomatic(false);
@@ -59,6 +63,7 @@ function OrientationEditor({ orientation }: { orientation: Orientation }) {
   return (
     <LayoutEditorView
       layout={layout}
+      hidden={hidden}
       orientation={orientation}
       settings={settings}
       theme={theme}

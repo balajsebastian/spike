@@ -10,6 +10,7 @@ import {
   lineFontForFrame,
   readingFontForFrame,
   isRectValid,
+  layoutForMonitor,
   moveRect,
   rectsOverlap,
   resizeRect,
@@ -193,5 +194,71 @@ describe("clockFontForFrame", () => {
 
   it("follows the height when the width is ample", () => {
     expect(clockFontForFrame({ x: 0, y: 0, width: 400, height: 70 }, "12:34")).toBe(50);
+  });
+});
+
+describe("hidden elements in the editor", () => {
+  it("lets a visible element move onto a hidden one and finds the hidden one a free spot", () => {
+    // The reading moves down onto the trend line, which is off.
+    const next = moveRect(portrait, "reading", 0, 7, "portrait", ["trend"]);
+    expect(next).not.toBeNull();
+    expect(next!.elements.reading).toEqual({ col: 0, row: 7, w: 6, h: 4 });
+    const trend = next!.elements.trend;
+    expect(isRectValid(trend, "trend", "portrait")).toBe(true);
+    for (const id of ["reading", "status", "clock"] as const) {
+      expect(rectsOverlap(trend, next!.elements[id])).toBe(false);
+    }
+  });
+
+  it("keeps a hidden element where it is when nothing covers it", () => {
+    const next = moveRect(portrait, "clock", 0, 0, "portrait", ["trend"]);
+    expect(next!.elements.trend).toEqual(portrait.elements.trend);
+  });
+
+  it("still blocks a move onto a visible element", () => {
+    expect(moveRect(portrait, "reading", 0, 5, "portrait", ["trend"])).toBeNull();
+  });
+
+  it("never refuses a change because of a hidden element, even with no room left for it", () => {
+    // The status moves to the middle of the landscape grid: no 4 × 2 spot is left for the trend line.
+    const landscape: GridLayout = {
+      version: 1,
+      elements: {
+        clock: { col: 4, row: 0, w: 4, h: 1 },
+        reading: { col: 0, row: 1, w: 12, h: 3 },
+        status: { col: 4, row: 4, w: 7, h: 2 },
+        trend: { col: 0, row: 4, w: 4, h: 2 },
+      },
+    };
+    const next = moveRect(landscape, "status", 2, 4, "landscape", ["trend"]);
+    expect(next).not.toBeNull();
+    expect(next!.elements.status).toEqual({ col: 2, row: 4, w: 7, h: 2 });
+    // It stays where it was and is still stored.
+    expect(next!.elements.trend).toEqual(landscape.elements.trend);
+    expect(sanitizeGridLayout(next, "landscape")).toEqual(next);
+  });
+
+  it("still rejects a stored layout where the reading and status overlap", () => {
+    const bad: GridLayout = {
+      version: 1,
+      elements: { ...portrait.elements, status: { col: 1, row: 5, w: 4, h: 1 } },
+    };
+    expect(sanitizeGridLayout(bad, "portrait")).toBeNull();
+  });
+
+  it("uses a saved layout only while the elements that show don't overlap", () => {
+    const overlapping: GridLayout = {
+      version: 1,
+      elements: { ...portrait.elements, trend: { col: 0, row: 3, w: 6, h: 3 } },
+    };
+    expect(layoutForMonitor(overlapping, "portrait", ["trend"])).toEqual(overlapping);
+    // The trend line was turned back on and now sits on the reading: the automatic layout shows instead.
+    expect(layoutForMonitor(overlapping, "portrait", [])).toBeNull();
+    expect(layoutForMonitor(portrait, "portrait", [])).toEqual(portrait);
+  });
+
+  it("returns a layout that is still valid when stored", () => {
+    const next = moveRect(portrait, "reading", 0, 7, "portrait", ["trend"]);
+    expect(sanitizeGridLayout(next, "portrait")).toEqual(next);
   });
 });

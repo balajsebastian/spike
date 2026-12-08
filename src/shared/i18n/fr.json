@@ -184,7 +184,6 @@
     "reset": "Réinitialiser",
     "rotateHint": "Tournez le téléphone pour modifier l’autre orientation",
     "warningsHint": "Les avertissements s’affichent au-dessus de Pause et réduisent la disposition tant qu’ils sont visibles",
-    "dragHint": "Faites glisser pour déplacer, tirez le coin pour redimensionner",
-    "offInSettings": "Désactivé dans Réglages"
+    "dragHint": "Faites glisser pour déplacer, tirez le coin pour redimensionner"
   }
 }
