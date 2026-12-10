@@ -1,3 +1,4 @@
+import { Linking, Platform } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Constants from "expo-constants";
@@ -14,6 +15,7 @@ import {
   stepSnooze,
   stepThreshold,
 } from "../helpers/steppers";
+import { WRITE_REVIEW_URLS } from "@/features/storeReview/constants";
 import { SettingsView } from "../components/SettingsView";
 
 const APP_VERSION = Constants.expoConfig?.version ?? "1.0.0";
@@ -43,6 +45,7 @@ export function SettingsContainer() {
       onStepDayBrightness={(direction) => update(stepDayBrightness(settings, direction))}
       onPickSound={(kind) => router.push({ pathname: "/sound-picker", params: { kind } })}
       onOpenLayoutEditor={() => router.push("/monitor-layout")}
+      onRateApp={() => Linking.openURL(WRITE_REVIEW_URLS[Platform.OS === "ios" ? "ios" : "android"]).catch(() => {})}
     />
   );
 }

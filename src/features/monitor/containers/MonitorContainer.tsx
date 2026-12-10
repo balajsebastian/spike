@@ -79,10 +79,8 @@ export function MonitorContainer({ credentials }: Props) {
   const brightnessApplied = useScreenBrightness(isFocused ? screenBrightness : null);
   // If the real brightness can't be changed, dim with a black overlay instead.
   const nightDim = screenBrightness !== null && !brightnessApplied ? 1 - screenBrightness : 0;
-  // Rating prompt only on a good moment: a fresh reading in range, nothing ringing, not at night or on the nightstand.
-  useStoreReviewPrompt(
-    !!reading && !display.isNoData && !alarmLevel && !noDataAlarm && !isNight && screenWidth <= screenHeight,
-  );
+  // Rating prompt only on a good moment: a fresh reading in range, nothing ringing, not at night.
+  useStoreReviewPrompt(!!reading && !display.isNoData && !alarmLevel && !noDataAlarm && !isNight, isFocused);
   const layout = getMonitorLayout({
     width: screenWidth,
     height: screenHeight,

@@ -11,6 +11,9 @@ import { ThresholdsSection } from "./ThresholdsSection";
 import { AlertTypesSection } from "./AlertTypesSection";
 import { SoundsSection } from "./SoundsSection";
 import { AlarmSection } from "./AlarmSection";
+import { Section } from "./Section";
+import { NavRow } from "./NavRow";
+import { Star } from "lucide-react-native";
 
 interface Props {
   settings: Settings;
@@ -30,6 +33,7 @@ interface Props {
   onStepDayBrightness: (direction: StepDirection) => void;
   onPickSound: (kind: AlarmSoundKind) => void;
   onOpenLayoutEditor: () => void;
+  onRateApp: () => void;
 }
 
 export function SettingsView({
@@ -50,6 +54,7 @@ export function SettingsView({
   onStepDayBrightness,
   onPickSound,
   onOpenLayoutEditor,
+  onRateApp,
 }: Props) {
   const { t } = useTranslation();
 
@@ -102,6 +107,10 @@ export function SettingsView({
           onChange={onChange}
           onStepSnooze={onStepSnooze}
         />
+
+        <Section title={t("settings.sections.about")} theme={theme}>
+          <NavRow label={t("settings.rateApp")} value="" icon={Star} theme={theme} onPress={onRateApp} />
+        </Section>
 
         <Text style={[styles.versionFooter, { color: theme.textTertiary }]}>Spike {appVersion}</Text>
       </ScrollView>
