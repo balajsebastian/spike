@@ -31,10 +31,10 @@ Have an old phone or tablet in a drawer? Install Spike, plug it in and put it wh
 ## Supported CGM sources
 
 - **Dexcom Share** (G6, G7, ONE): tested. Log in with the account connected to the sensor, not a follower's. Share must be turned on in the Dexcom app, with at least one follower invited (it can be you).
-- **LibreLinkUp** (Libre 2, Libre 3): beta
+- **LibreLinkUp** (Libre 2, Libre 3): tested by users
 - **Nightscout** (any CGM via your own instance): beta
 
-> Only Dexcom Share has been tested with real hardware. LibreLinkUp and Nightscout are implemented from their public APIs but not yet verified. **Libre and Nightscout users: testers wanted!** Please [open an issue](https://github.com/balajsebastian/spike/issues) with your feedback.
+> Nightscout is implemented from its public API but not yet verified with a real instance. **Nightscout users: testers wanted!** Please [open an issue](https://github.com/balajsebastian/spike/issues) with your feedback.
 
 ## Features
 
