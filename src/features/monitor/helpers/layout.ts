@@ -1,4 +1,3 @@
-export const MAX_READING_FONT = 180;
 const MIN_READING_FONT = 72;
 export const LINE_HEIGHT_RATIO = 1.25;
 const STATUS_HEIGHT = 48;
@@ -53,7 +52,7 @@ function fitReadingFontSize(
 ): number {
   const byHeight = (availableHeight - STATUS_HEIGHT - VERTICAL_PADDING - reservedBelow) / LINE_HEIGHT_RATIO;
   const byWidth = (availableWidth - READING_SIDE_PADDING) / readingWidthEm(unit);
-  return Math.round(Math.max(MIN_READING_FONT, Math.min(MAX_READING_FONT, byHeight, byWidth)));
+  return Math.round(Math.max(MIN_READING_FONT, Math.min(byHeight, byWidth)));
 }
 
 export function getMonitorLayout({ width, height, insets, showTrend, reserveSnooze, showClock, unit }: Input): MonitorLayout {

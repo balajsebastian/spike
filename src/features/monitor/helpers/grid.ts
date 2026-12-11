@@ -1,4 +1,4 @@
-import { LINE_HEIGHT_RATIO, MAX_READING_FONT, READING_SIDE_PADDING, readingWidthEm } from "./layout";
+import { LINE_HEIGHT_RATIO, READING_SIDE_PADDING, readingWidthEm } from "./layout";
 
 export type Orientation = "portrait" | "landscape";
 
@@ -259,11 +259,11 @@ export function gridFrames(layout: GridLayout, area: Frame, orientation: Orienta
   return frames;
 }
 
-/** The largest reading (number and arrow column) that fits the frame, capped like the automatic layout. */
+/** The largest reading (number and arrow column) that fits the frame. */
 export function readingFontForFrame(frame: Frame, unit: "mgdl" | "mmol"): number {
   const byWidth = (frame.width - READING_SIDE_PADDING) / readingWidthEm(unit);
   const byHeight = frame.height / LINE_HEIGHT_RATIO;
-  return Math.max(0, Math.floor(Math.min(MAX_READING_FONT, byWidth, byHeight)));
+  return Math.max(0, Math.floor(Math.min(byWidth, byHeight)));
 }
 
 /** One line of text filling the frame's height, never below `min`. */

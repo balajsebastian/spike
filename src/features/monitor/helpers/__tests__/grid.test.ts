@@ -262,3 +262,13 @@ describe("hidden elements in the editor", () => {
     expect(sanitizeGridLayout(next, "portrait")).toEqual(next);
   });
 });
+
+describe("readingFontForFrame on tablets", () => {
+  it("fills a big frame instead of stopping at a phone-sized maximum", () => {
+    const frame = { x: 0, y: 0, width: 1100, height: 600 };
+    const font = readingFontForFrame(frame, "mgdl");
+    expect(font).toBeGreaterThan(400);
+    expect(font * readingWidthEm("mgdl") + 40).toBeLessThanOrEqual(frame.width);
+    expect(font * 1.25).toBeLessThanOrEqual(frame.height);
+  });
+});
